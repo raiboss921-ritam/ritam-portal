@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prime Mods - Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+  :root{
+    --pink:#ff5fa2;
+    --pink-light:#ffd6e8;
+    --blue:#4a7dff;
+    --blue-light:#cfe0ff;
+    --white:#ffffff;
+    --text:#2b2140;
+    --muted:#7a7a90;
+  }
+  *{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Segoe UI', Poppins, Arial, sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 15% 20%, var(--pink-light) 0%, transparent 45%),
+      radial-gradient(circle at 85% 15%, var(--blue-light) 0%, transparent 45%),
+      radial-gradient(circle at 50% 90%, #ffe9f3 0%, transparent 50%),
+      linear-gradient(135deg, #f7f9ff 0%, #fff0f7 100%);
+    color:var(--text);
+    position:relative;
+    overflow-x:hidden;
+    overflow-y:auto;
+    padding:20px;
+    user-select:none;
+  }
+
+  .blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:.55;
+    z-index:0;
+    pointer-events:none;
+  }
+  .blob1{width:320px;height:320px;background:var(--pink);top:-80px;left:-80px;}
+  .blob2{width:280px;height:280px;background:var(--blue);bottom:-60px;right:-60px;}
+  .blob3{width:200px;height:200px;background:#ffd6e8;top:40%;left:70%;}
+
+  .auth-wrap{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:400px;
+    transition:opacity .3s ease;
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    background:rgba(255,255,255,0.78);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:28px;
+    padding:42px 34px 34px;
+    box-shadow:
+      0 20px 50px rgba(100,80,180,0.18),
+      0 2px 8px rgba(255,95,162,0.15),
+      inset 0 1px 0 rgba(255,255,255,0.6);
+    border:1px solid rgba(255,255,255,0.65);
+    text-align:center;
+    animation:floatIn .6s ease;
+  }
+  @keyframes floatIn{
+    from{opacity:0;transform:translateY(24px) scale(.97);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+  .shake-anim{
+    animation:shake .35s ease-in-out;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%,60%{transform:translateX(-6px);}
+    40%,80%{transform:translateX(6px);}
+  }
+
+  .logo-wrap{
+    width:76px;height:76px;
+    margin:0 auto 18px;
+    border-radius:22px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg, var(--pink), var(--blue));
+    box-shadow:0 10px 24px rgba(255,95,162,0.35);
+  }
+  .logo-wrap svg{width:40px;height:40px;}
+
+  h1.brand-title{
+    font-size:26px;
+    font-weight:800;
+    background:linear-gradient(90deg, var(--pink), var(--blue));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    letter-spacing:.5px;
+  }
+  .subtitle{
+    margin-top:6px;
+    font-size:13.5px;
+    color:var(--muted);
+    margin-bottom:26px;
+  }
+
+  .field{
+    position:relative;
+    margin-bottom:18px;
+    text-align:left;
+  }
+  .field label.field-lbl{
+    font-size:12.5px;
+    font-weight:700;
+    color:#a06ab5;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:8px;
+    margin-left:4px;
+  }
+  .input-shell{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#ffffff;
+    border:2px solid #f2d8e8;
+    border-radius:16px;
+    padding:0 14px;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .input-shell:focus-within{
+    border-color:var(--pink);
+    box-shadow:0 0 0 4px rgba(255,95,162,0.15);
+  }
+  .input-shell svg.lock-ic{
+    flex-shrink:0;
+    width:18px;height:18px;
+    color:#c98bd1;
+  }
+  .input-shell input{
+    border:none;
+    outline:none;
+    background:transparent;
+    width:100%;
+    padding:14px 0;
+    font-size:15px;
+    letter-spacing:1px;
+    color:var(--text);
+    font-family:inherit;
+    user-select:text;
+  }
+  .input-shell input::placeholder{
+    color:#c7bfd6;
+    letter-spacing:0.3px;
+  }
+  .shell-action-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:#c98bd1;
+    flex-shrink:0;
+    padding:4px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:color .2s ease, transform .15s ease;
+  }
+  .shell-action-btn:hover{
+    color:var(--pink);
+    transform:scale(1.08);
+  }
+
+  .meta-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:10px;
+    padding:0 4px;
+    font-size:11.5px;
+    color:var(--muted);
+  }
+  .remember-lbl{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    font-weight:600;
+    color:#6b5e84;
+  }
+  .remember-lbl input{
+    width:14px;
+    height:14px;
+    accent-color:var(--pink);
+    cursor:pointer;
+  }
+  .hwid-pill{
+    font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size:10.5px;
+    background:#fff4fa;
+    border:1px solid #f5d2e6;
+    color:#b54784;
+    padding:3px 8px;
+    border-radius:999px;
+    max-width:170px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-weight:600;
+  }
+
+  .login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.5px;
+    color:#fff;
+    cursor:pointer;
+    background:linear-gradient(90deg, var(--pink), var(--blue));
+    background-size:200% 100%;
+    box-shadow:0 10px 24px rgba(255,95,162,0.35);
+    transition:background-position .4s ease, transform .15s ease, box-shadow .25s ease, opacity .2s ease;
+  }
+  .login-btn:hover:not(:disabled){
+    background-position:100% 0;
+    box-shadow:0 14px 30px rgba(74,125,255,0.4);
+  }
+  .login-btn:active:not(:disabled){
+    transform:scale(0.98);
+  }
+  .login-btn:disabled{
+    opacity:.72;
+    cursor:not-allowed;
+  }
+
+  .error-banner{
+    margin-bottom:14px;
+    background:#fff1f5;
+    border:1px solid #fecdd3;
+    color:#e11d48;
+    font-size:12px;
+    font-weight:600;
+    padding:10px 12px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    text-align:left;
+  }
+  .error-banner.hidden{display:none;}
+
+  .status{
+    min-height:18px;
+    font-size:12.5px;
+    margin-top:12px;
+    font-weight:600;
+  }
+  .status.error{color:#ff5f7a;}
+  .status.success{color:#2fbf71;}
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:22px 0 18px;
+    color:#c7bfd6;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .divider::before, .divider::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, transparent, #f0d6e8, transparent);
+  }
+
+  .tg-btn{
+    width:46px;
+    height:46px;
+    margin:0 auto;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg, #4a7dff, #2fa9ff);
+    box-shadow:0 8px 18px rgba(74,125,255,0.4);
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease;
+    border:3px solid #fff;
+  }
+  .tg-btn:hover{
+    transform:translateY(-3px) scale(1.06);
+    box-shadow:0 12px 24px rgba(74,125,255,0.5);
+  }
+  .tg-btn svg{width:22px;height:22px;fill:#fff;}
+
+  .tg-label{
+    margin-top:8px;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:.3px;
+    font-weight:600;
+  }
+
+  footer.foot{
+    margin-top:22px;
+    font-size:11px;
+    color:#b5aacb;
+    letter-spacing:.3px;
+  }
+
+  /* Light Glassmorphic Modals */
+  .glass-modal-backdrop{
+    background:rgba(247,249,255,0.75);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+  }
+  .glass-modal-card{
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-radius:26px;
+    border:1px solid rgba(255,255,255,0.85);
+    box-shadow:0 24px 60px rgba(100,80,180,0.22), 0 4px 16px rgba(255,95,162,0.16);
+    color:var(--text);
+  }
+
+  /* Fallback modal layout CSS if Tailwind CDN is blocked/unavailable */
+  .hidden{display:none !important;}
+  .fixed{position:fixed;}
+  .inset-0{top:0;right:0;bottom:0;left:0;}
+  .z-40{z-index:40;}
+  .z-50{z-index:50;}
+  .flex{display:flex;}
+  .flex-col{flex-direction:column;}
+  .items-center{align-items:center;}
+  .justify-center{justify-content:center;}
+  .p-4{padding:16px;}
+  .p-6{padding:24px;}
+  .w-full{width:100%;}
+  .max-w-\[350px\]{max-width:350px;}
+  .text-center{text-align:center;}
+  .opacity-0{opacity:0;}
+  .opacity-100{opacity:1;}
+</style>
+</head>
+<body>
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- ========================================================================= -->
+  <!-- INSTANT SECURITY GATEWAY LOADER (Prevents accidental clicks on login) -->
+  <!-- ========================================================================= -->
+  <div id="gateway-loader" class="fixed inset-0 glass-modal-backdrop flex flex-col items-center justify-center z-40 transition-opacity duration-300">
+    <div class="relative w-16 h-16 flex items-center justify-center mb-4">
+      <div class="absolute inset-0 rounded-full border-2 border-[#ff5fa2]/30 animate-ping"></div>
+      <div class="w-12 h-12 rounded-full border-[3px] border-t-[#ff5fa2] border-r-[#4a7dff]/60 border-b-[#4a7dff]/20 border-l-transparent animate-spin"></div>
+      <div class="w-3 h-3 rounded-full bg-gradient-to-r from-[#ff5fa2] to-[#4a7dff] shadow-[0_0_12px_rgba(255,95,162,0.6)]"></div>
+    </div>
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-[#f2d8e8] text-[11px] font-bold text-[#a06ab5] uppercase tracking-widest shadow-sm animate-pulse">
+      VERIFYING SECURITY GATEWAY
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN AUTH CONTAINER (Hidden until live server status verified) -->
+  <!-- ========================================================================= -->
+  <div id="auth-main-card" class="auth-wrap opacity-0 pointer-events-none">
+    <div id="glass-card-box" class="card">
+      <div class="logo-wrap">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L4 6V12C4 16.5 7.4 20.7 12 22C16.6 20.7 20 16.5 20 12V6L12 2Z" fill="white" opacity="0.95"/>
+          <path d="M9 12.5L11 14.5L15.5 9.5" stroke="#ff5fa2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h1 class="brand-title">PRIME MODS</h1>
+      <p class="subtitle">Enter your access key to continue</p>
+
+      <form id="app-login-form" onsubmit="handleAppLogin(event)">
+        <div class="field">
+          <label class="field-lbl" for="app-key-input">Access Key</label>
+          <div class="input-shell">
+            <svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input type="password" id="app-key-input" placeholder="• • • • • • • • • •" autocomplete="off" required>
+            <button type="button" class="shell-action-btn" onclick="pasteKeyFromClipboard()" title="Paste Key" aria-label="Paste Key">
+              <i class="fas fa-paste text-sm"></i>
+            </button>
+            <button type="button" class="shell-action-btn" onclick="togglePasswordVisibility()" title="Show/Hide Key" aria-label="Show or Hide Key">
+              <i id="pass-eye-icon" class="fas fa-eye text-sm"></i>
+            </button>
+          </div>
+
+          <div class="meta-row">
+            <label class="remember-lbl">
+              <input type="checkbox" id="chk-remember-key" checked>
+              <span>Remember Key</span>
+            </label>
+            <span class="hwid-pill" title="Device HWID">HWID: <span id="app-hwid-badge">Loading...</span></span>
+          </div>
+        </div>
+
+        <!-- Error Alert Box -->
+        <div id="app-error-box" class="error-banner hidden">
+          <i class="fas fa-triangle-exclamation text-[#ff5fa2] shrink-0"></i>
+          <span id="app-error-text">Invalid License Key!</span>
+        </div>
+
+        <button type="submit" id="btn-app-login" class="login-btn">
+          <span id="btn-login-text">LOGIN</span>
+        </button>
+        <div class="status" id="statusMsg"></div>
+      </form>
+
+      <div class="divider">or</div>
+
+      <a href="https://telegram.dog/Prime_modsx" onclick="openSocialLink('https://telegram.dog/Prime_modsx'); return false;" target="_blank" class="tg-btn" title="Join our Telegram">
+        <svg viewBox="0 0 240 240"><path d="M100.5 155.3l-4.1 57.2c5.9 0 8.4-2.5 11.4-5.6l27.4-26.2 56.9 41.6c10.4 5.8 17.8 2.7 20.6-9.6L250 48.4l.1-.1c3.2-15.1-5.5-21-15.6-17.2L17.2 108.5c-14.7 5.8-14.5 14.1-2.5 17.8l55.2 17.2L190.4 68c6-3.9 11.5-1.8 7 2.1l-96.9 85.2z"/></svg>
+      </a>
+      <div class="tg-label">Join our Telegram</div>
+
+      <footer class="foot">© 2026 Prime Mods. All rights reserved.</footer>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 100% ONLINE WEB DIALOG 1: MAINTENANCE MODAL -->
+  <!-- ========================================================================= -->
+  <div id="modal-web-maintenance" class="fixed inset-0 glass-modal-backdrop flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="w-full max-w-[350px] glass-modal-card p-6 text-center transform scale-95 transition-transform duration-300" id="maint-box">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-2xl mb-3 shadow-[0_10px_24px_rgba(245,158,11,0.35)]">
+        <i class="fas fa-triangle-exclamation animate-pulse"></i>
+      </div>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-600 uppercase tracking-wider mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
+        <span>MAINTENANCE LOCK</span>
+      </div>
+
+      <h2 class="text-lg font-extrabold text-[#2b2140] tracking-wide uppercase">
+        SYSTEM MAINTENANCE
+      </h2>
+      <p class="text-[11px] text-[#7a7a90] mt-0.5 uppercase tracking-widest font-semibold">Server Offline / Upgrading</p>
+
+      <div class="bg-[#fff9f0] border border-amber-200 rounded-2xl p-3.5 my-3 text-left">
+        <p class="text-[10px] text-amber-600 uppercase font-bold tracking-wider mb-1">Official Server Broadcast</p>
+        <p id="web-maint-msg" class="text-xs text-[#2b2140] leading-relaxed font-medium">
+          Panel under maintenance! Join Telegram for updates.
+        </p>
+      </div>
+
+      <div class="bg-[#f7f9ff] border border-[#e2e8ff] rounded-2xl p-3 mb-4 text-left">
+        <p class="text-[10px] text-[#4a7dff] uppercase font-bold tracking-wider mb-1">Server Official Link:</p>
+        <div id="web-maint-link-display" class="text-[11px] text-[#2b2140] font-mono break-all select-all font-semibold"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="btn-web-maint-action" onclick="handleMaintAction()" class="w-full py-3 bg-gradient-to-r from-[#ff5fa2] to-[#4a7dff] text-white font-bold text-xs rounded-2xl shadow-[0_10px_24px_rgba(255,95,162,0.3)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fab fa-telegram text-sm"></i>
+          <span id="btn-maint-action-text">JOIN TELEGRAM CHANNEL</span>
+        </button>
+
+        <button type="button" onclick="copyUpdateLinkToClipboard()" class="w-full py-2.5 bg-white hover:bg-[#fff0f7] text-[#a06ab5] border border-[#f2d8e8] font-bold text-[11px] rounded-2xl transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+          <i class="fas fa-copy text-xs"></i>
+          <span id="btn-copy-maint-text">COPY TELEGRAM LINK</span>
+        </button>
+
+        <button onclick="exitAppFromWeb()" class="w-full py-2.5 bg-[#f7f9ff] hover:bg-rose-50 text-[#7a7a90] hover:text-rose-600 border border-[#e6e9f5] font-bold text-[11px] rounded-2xl transition-all cursor-pointer">
+          EXIT APP
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 100% ONLINE WEB DIALOG 2: UPDATE REQUIRED MODAL -->
+  <!-- ========================================================================= -->
+  <div id="modal-web-update" class="fixed inset-0 glass-modal-backdrop flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="w-full max-w-[350px] glass-modal-card p-6 text-center transform scale-95 transition-transform duration-300" id="update-box">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#ff5fa2] to-[#4a7dff] flex items-center justify-center text-white text-2xl mb-3 shadow-[0_10px_24px_rgba(255,95,162,0.35)]">
+        <i class="fas fa-cloud-arrow-down animate-bounce"></i>
+      </div>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff0f7] border border-[#ffd6e8] text-[10px] font-bold text-[#ff5fa2] uppercase tracking-wider mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#ff5fa2] animate-ping"></span>
+        <span id="web-update-badge">MANDATORY v12.0</span>
+      </div>
+
+      <h2 class="text-lg font-extrabold bg-gradient-to-r from-[#ff5fa2] to-[#4a7dff] bg-clip-text text-transparent tracking-wide uppercase">
+        UPDATE REQUIRED
+      </h2>
+      <p class="text-[11px] text-[#7a7a90] mt-0.5 uppercase tracking-widest font-semibold">New Security Engine Released</p>
+
+      <div class="bg-[#fff5fa] border border-[#ffd6e8] rounded-2xl p-3.5 my-3 text-left">
+        <p class="text-[10px] text-[#ff5fa2] uppercase font-bold tracking-wider mb-1">Update Instructions</p>
+        <p id="web-update-msg" class="text-xs text-[#2b2140] leading-relaxed font-medium">
+          App version outdated! Please update to PRIME MODS v12.0 to continue.
+        </p>
+      </div>
+
+      <div class="bg-[#f7f9ff] border border-[#cfe0ff] rounded-2xl p-3 mb-4 text-left">
+        <p class="text-[10px] text-[#4a7dff] uppercase font-bold tracking-wider mb-1">Server Download Link:</p>
+        <div id="web-update-link-display" class="text-[11px] text-[#2b2140] font-mono break-all select-all font-semibold"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="btn-web-update-action" onclick="handleUpdateAction()" class="login-btn py-3 text-xs flex items-center justify-center gap-2">
+          <i class="fas fa-download text-xs"></i>
+          <span id="btn-update-action-text">DOWNLOAD UPDATE NOW</span>
+        </button>
+
+        <button type="button" onclick="copyUpdateLinkToClipboard()" class="w-full py-2.5 bg-white hover:bg-[#fff0f7] text-[#a06ab5] border border-[#f2d8e8] font-bold text-[11px] rounded-2xl transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+          <i class="fas fa-copy text-xs"></i>
+          <span id="btn-copy-update-text">COPY TELEGRAM LINK</span>
+        </button>
+
+        <button onclick="exitAppFromWeb()" class="w-full py-2.5 bg-[#f7f9ff] hover:bg-rose-50 text-[#7a7a90] hover:text-rose-600 border border-[#e6e9f5] font-bold text-[11px] rounded-2xl transition-all cursor-pointer">
+          EXIT APP
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SUCCESS RESPONSE POPUP MODAL (APP POPUP TRIGGERED ON KEY VERIFIED) -->
+  <!-- ========================================================================= -->
+  <div id="success-popup" class="fixed inset-0 glass-modal-backdrop flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="w-full max-w-[350px] glass-modal-card p-6 text-center transform scale-95 transition-transform duration-300" id="popup-content">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-2xl mb-3 shadow-[0_10px_24px_rgba(16,185,129,0.35)]">
+        <i class="fas fa-check"></i>
+      </div>
+
+      <h2 class="text-lg font-extrabold text-emerald-600 tracking-wide">
+        LOGIN SUCCESS
+      </h2>
+      <p class="text-[11px] text-[#7a7a90] mt-0.5 font-medium">VIP License Verified &amp; Activated</p>
+
+      <div class="bg-[#f8faff] border border-[#e6ecff] rounded-2xl p-3.5 my-4 text-left text-xs font-mono space-y-2">
+        <div class="flex justify-between items-center text-[#7a7a90] pb-1.5 border-b border-[#eef2ff]">
+          <span>License Plan:</span>
+          <span id="pop-tier" class="text-[#ff5fa2] font-bold">VIP Lifetime</span>
+        </div>
+        <div class="flex justify-between items-center text-[#7a7a90] pb-1.5 border-b border-[#eef2ff]">
+          <span>Sold By / Distributor:</span>
+          <span id="pop-seller" class="text-[#4a7dff] font-bold">PRIME MODS</span>
+        </div>
+        <div class="flex justify-between items-center text-[#7a7a90] pb-1.5 border-b border-[#eef2ff]">
+          <span>Expires:</span>
+          <span id="pop-expiry" class="text-emerald-600 font-bold">Never</span>
+        </div>
+        <div class="flex justify-between items-center text-[#7a7a90] pb-1.5 border-b border-[#eef2ff]">
+          <span>HWID Lock:</span>
+          <span class="text-[#8b5cf6] font-bold flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8b5cf6] animate-ping"></span>
+            Bound
+          </span>
+        </div>
+        <div class="flex justify-between items-center text-[#7a7a90]">
+          <span>Status:</span>
+          <span class="text-emerald-600 font-bold">Active VIP</span>
+        </div>
+      </div>
+
+      <div id="pop-motd-container" class="bg-[#fff0f7] border border-[#ffd6e8] p-3 rounded-2xl text-left mb-4">
+        <p class="text-[10px] text-[#ff5fa2] font-bold uppercase tracking-wider mb-0.5">Server Notice</p>
+        <p id="pop-motd-text" class="text-[11px] text-[#2b2140] font-medium">Welcome to PRIME MODS VIP!</p>
+      </div>
+
+      <button onclick="launchAppMod()" class="login-btn py-3.5 text-xs tracking-wider">
+        START CHEAT / LAUNCH
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MOBILE AUTH JAVASCRIPT ENGINE -->
+  <!-- ========================================================================= -->
+  <script>
+    const APP_CONFIG = {
+      workerUrl: "https://jaat-auth.hrrusher808.workers.dev",
+      storageKey: "JAAT_APP_SAVED_KEY",
+      clientVersion: "12.0"
+    };
+
+    let verifiedSession = null;
+    let liveServerSettings = null;
+    let activeUpdateUrl = "";
+
+    // Version Comparison Engine (Checks if current is strictly older than target)
+    function isVersionOlder(current, target) {
+      try {
+        const cParts = (current || "").split('.').map(p => parseInt(p.replace(/\D+/g, '')) || 0);
+        const tParts = (target || "").split('.').map(p => parseInt(p.replace(/\D+/g, '')) || 0);
+        const len = Math.max(cParts.length, tParts.length);
+        for (let i = 0; i < len; i++) {
+          const c = cParts[i] || 0;
+          const t = tParts[i] || 0;
+          if (c < t) return true;
+          if (c > t) return false;
+        }
+        return false;
+      } catch (e) {
+        return current !== target;
+      }
+    }
+
+    // Hide Startup Security Loader
+    function hideLoader() {
+      const loader = document.getElementById('gateway-loader');
+      if (loader) {
+        loader.classList.add('opacity-0');
+        setTimeout(() => {
+          loader.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    // Show Auth Card once verified
+    function showAuthCard() {
+      const card = document.getElementById('auth-main-card');
+      if (card) {
+        card.classList.remove('opacity-0');
+        card.classList.remove('pointer-events-none');
+      }
+    }
+
+    // Detect or generate persistent Device HWID
+    function getHWID() {
+      if (window.Android && typeof window.Android.getHWID === 'function') {
+        try { return window.Android.getHWID(); } catch(e){}
+      }
+      let hwid = localStorage.getItem("JAAT_APP_HWID");
+      if (!hwid) {
+        hwid = "HWID-" + Math.random().toString(36).substring(2, 6).toUpperCase() + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+        localStorage.setItem("JAAT_APP_HWID", hwid);
+      }
+      return hwid;
+    }
+
+    // Open Social / Telegram Links cleanly via Android Bridge or Browser
+    function openSocialLink(url) {
+      if (!url) return;
+      if (window.Android && typeof window.Android.openUrl === 'function') {
+        try {
+          window.Android.openUrl(url);
+          return;
+        } catch(e) {}
+      }
+      window.open(url, '_blank');
+    }
+
+    // Open External Telegram / Chrome cleanly without crashing WebView
+    function openExternalUrl(targetUrl) {
+      let rawUrl = (targetUrl || activeUpdateUrl || "").trim();
+      if (!rawUrl) { alert("Download link not configured in Server Settings!"); return; }
+
+      if (window.Android && typeof window.Android.openUrl === 'function') {
+        try {
+          window.Android.openUrl(rawUrl);
+          copyUpdateLinkToClipboard();
+          return;
+        } catch(e){}
+      }
+
+      copyUpdateLinkToClipboard();
+    }
+
+    function copyUpdateLinkToClipboard() {
+      let rawUrl = (activeUpdateUrl || "").trim();
+      if (!rawUrl) { alert("Download link not configured in Server Settings!"); return; }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(rawUrl);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = rawUrl;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      } catch(e){
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = rawUrl;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch(err){}
+      }
+
+      const updateCopyEl = document.getElementById('btn-copy-update-text');
+      if (updateCopyEl) {
+        updateCopyEl.innerText = "COPIED TO CLIPBOARD!";
+        setTimeout(() => { updateCopyEl.innerText = "COPY TELEGRAM LINK"; }, 3000);
+      }
+      const maintCopyEl = document.getElementById('btn-copy-maint-text');
+      if (maintCopyEl) {
+        maintCopyEl.innerText = "COPIED TO CLIPBOARD!";
+        setTimeout(() => { maintCopyEl.innerText = "COPY TELEGRAM LINK"; }, 3000);
+      }
+      const updateActionEl = document.getElementById('btn-update-action-text');
+      if (updateActionEl && !(window.Android && typeof window.Android.openUrl === 'function')) {
+        updateActionEl.innerText = "LINK COPIED! PASTE IN CHROME";
+        setTimeout(() => { updateActionEl.innerText = "DOWNLOAD UPDATE NOW"; }, 3000);
+      }
+      const maintActionEl = document.getElementById('btn-maint-action-text');
+      if (maintActionEl && !(window.Android && typeof window.Android.openUrl === 'function')) {
+        maintActionEl.innerText = "LINK COPIED! PASTE IN CHROME";
+        setTimeout(() => { maintActionEl.innerText = "JOIN TELEGRAM CHANNEL"; }, 3000);
+      }
+    }
+
+    function handleMaintAction() {
+      openExternalUrl(activeUpdateUrl);
+    }
+
+    function handleUpdateAction() {
+      openExternalUrl(activeUpdateUrl);
+    }
+
+    // Exit application completely
+    function exitAppFromWeb() {
+      if (window.Android && typeof window.Android.exitApp === 'function') {
+        window.Android.exitApp();
+        return;
+      }
+
+      try {
+        window.close();
+      } catch (e) {}
+
+      isSecurityLockActive = false;
+
+      document.body.innerHTML = '<div style="position:fixed;inset:0;background:linear-gradient(135deg,#f7f9ff 0%,#fff0f7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Segoe UI,sans-serif;user-select:none;z-index:99999;"><div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#ff5fa2,#4a7dff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;margin-bottom:16px;box-shadow:0 10px 24px rgba(255,95,162,0.35);">✕</div><h2 style="font-size:16px;font-weight:800;color:#2b2140;letter-spacing:1px;text-transform:uppercase;margin:0 0 6px 0;">APPLICATION CLOSED</h2><p style="font-size:12px;color:#7a7a90;margin:0 0 20px 0;">Please press your phone Back button or swipe up to exit.</p><div style="padding:6px 14px;background:#fff;border:1px solid #f2d8e8;border-radius:999px;font-size:11px;color:#a06ab5;font-weight:700;">PRIME MODS</div></div>';
+    }
+
+    // Tamper-Proof Watchdog
+    let isSecurityLockActive = false;
+
+    setInterval(() => {
+      if (isSecurityLockActive) {
+        const maintModal = document.getElementById('modal-web-maintenance');
+        const updateModal = document.getElementById('modal-web-update');
+        const authCard = document.getElementById('auth-main-card');
+
+        const isMaintHidden = !maintModal || maintModal.classList.contains('hidden') || maintModal.style.display === 'none';
+        const isUpdateHidden = !updateModal || updateModal.classList.contains('hidden') || updateModal.style.display === 'none';
+        const isAuthTampered = authCard && (!authCard.classList.contains('pointer-events-none') || !authCard.classList.contains('opacity-0'));
+
+        if ((isMaintHidden && isUpdateHidden) || isAuthTampered) {
+          if (window.Android && typeof window.Android.exitApp === 'function') {
+            window.Android.exitApp();
+          }
+          document.body.innerHTML = '<div style="background:#fff0f7;color:#e11d48;padding:40px;text-align:center;font-family:monospace;font-weight:bold;font-size:16px;">SECURITY VIOLATION: TAMPER DETECTED<br><br>SYSTEM TERMINATED</div>';
+        }
+      }
+    }, 400);
+
+    function showWebMaintenanceModal(message, downloadLink) {
+      isSecurityLockActive = true;
+      if (downloadLink) activeUpdateUrl = downloadLink;
+      const msgEl = document.getElementById('web-maint-msg');
+      if (msgEl) {
+        msgEl.innerText = message || "Panel under maintenance! Join Telegram for updates.";
+      }
+      const linkDisp = document.getElementById('web-maint-link-display');
+      if (linkDisp) {
+        linkDisp.innerText = activeUpdateUrl || "Not configured on server";
+      }
+      const modal = document.getElementById('modal-web-maintenance');
+      const box = document.getElementById('maint-box');
+      if (modal) {
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          modal.classList.remove('opacity-0');
+          if (box) {
+            box.classList.remove('scale-95');
+            box.classList.add('scale-100');
+          }
+        }, 20);
+      }
+      hideLoader();
+    }
+
+    function showWebUpdateModal(message, downloadLink, requiredVersion) {
+      isSecurityLockActive = true;
+      if (downloadLink) activeUpdateUrl = downloadLink;
+      const msgEl = document.getElementById('web-update-msg');
+      if (msgEl) {
+        msgEl.innerText = message || `App version outdated! Please update to PRIME MODS v${requiredVersion || '12.0'} to continue.`;
+      }
+      const linkDisp = document.getElementById('web-update-link-display');
+      if (linkDisp) {
+        linkDisp.innerText = activeUpdateUrl || "Not configured on server";
+      }
+      const badgeEl = document.getElementById('web-update-badge');
+      if (badgeEl && requiredVersion) {
+        badgeEl.innerText = `MANDATORY v${requiredVersion}`;
+      }
+      const modal = document.getElementById('modal-web-update');
+      const box = document.getElementById('update-box');
+      if (modal) {
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          modal.classList.remove('opacity-0');
+          if (box) {
+            box.classList.remove('scale-95');
+            box.classList.add('scale-100');
+          }
+        }, 20);
+      }
+      hideLoader();
+    }
+
+    // Check Live Cloudflare Server Status IMMEDIATELY
+    async function checkLiveServerStatus() {
+      try {
+        const res = await fetch(`${APP_CONFIG.workerUrl}/app/status?_t=${Date.now()}`);
+        if (!res.ok) {
+          hideLoader();
+          showAuthCard();
+          return;
+        }
+        const statusData = await res.json();
+        liveServerSettings = statusData;
+
+        if (statusData.updateUrl) {
+          activeUpdateUrl = statusData.updateUrl;
+        }
+
+        if (statusData.serverStatus === "maintenance") {
+          showWebMaintenanceModal(statusData.maintenanceMsg, statusData.updateUrl);
+          return;
+        }
+
+        let appVer = APP_CONFIG.clientVersion;
+        if (window.Android && typeof window.Android.getAppVersion === 'function') {
+          try { appVer = window.Android.getAppVersion(); } catch(e){}
+        }
+
+        const requiredVersion = statusData.appVersion || "12.0";
+        if (isVersionOlder(appVer, requiredVersion)) {
+          showWebUpdateModal(statusData.outdatedMsg, statusData.updateUrl, requiredVersion);
+          return;
+        }
+
+        hideLoader();
+        showAuthCard();
+      } catch (err) {
+        hideLoader();
+        showAuthCard();
+      }
+    }
+
+    checkLiveServerStatus();
+
+    // Initialize HWID & restore saved key
+    window.addEventListener('DOMContentLoaded', () => {
+      const hwid = getHWID();
+      const badge = document.getElementById('app-hwid-badge');
+      if (badge) badge.innerText = hwid;
+
+      const savedKey = localStorage.getItem(APP_CONFIG.storageKey);
+      if (savedKey) {
+        const input = document.getElementById('app-key-input');
+        if (input) input.value = savedKey;
+      }
+    });
+
+    // Password visibility toggle
+    function togglePasswordVisibility() {
+      const input = document.getElementById('app-key-input');
+      const icon = document.getElementById('pass-eye-icon');
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      if (icon) {
+        icon.classList.toggle('fa-eye', !isHidden);
+        icon.classList.toggle('fa-eye-slash', isHidden);
+      }
+    }
+
+    // Paste Key from Clipboard
+    async function pasteKeyFromClipboard() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) document.getElementById('app-key-input').value = text.trim();
+        } else if (window.Android && typeof window.Android.getClipboard === 'function') {
+          document.getElementById('app-key-input').value = window.Android.getClipboard().trim();
+        }
+      } catch(e) {
+        alert("Please paste key directly into the input box!");
+      }
+    }
+
+    // Handle Login Button Click
+    async function handleAppLogin(e) {
+      if (e) e.preventDefault();
+
+      const keyInput = document.getElementById('app-key-input').value.trim();
+      const errBox = document.getElementById('app-error-box');
+      const statusMsg = document.getElementById('statusMsg');
+      const btn = document.getElementById('btn-app-login');
+      const btnText = document.getElementById('btn-login-text');
+
+      if (!keyInput) {
+        statusMsg.className = 'status error';
+        statusMsg.textContent = 'Please enter your access key.';
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      statusMsg.className = 'status';
+      statusMsg.textContent = 'Verifying key...';
+      btn.disabled = true;
+      btnText.innerText = 'VERIFYING...';
+
+      const hwid = getHWID();
+
+      try {
+        let appVer = APP_CONFIG.clientVersion;
+        if (window.Android && typeof window.Android.getAppVersion === 'function') {
+          try { appVer = window.Android.getAppVersion(); } catch(e){}
+        }
+
+        let reqPayload = JSON.stringify({ key: keyInput, hwid: hwid, version: appVer });
+        if (window.Android && typeof window.Android.encryptAppPayload === 'function') {
+          const encPayload = window.Android.encryptAppPayload(reqPayload);
+          if (encPayload) {
+            reqPayload = JSON.stringify({ data: encPayload });
+          }
+        }
+
+        const res = await fetch(`${APP_CONFIG.workerUrl}/app/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: reqPayload
+        });
+
+        let data = await res.json();
+
+        if (data && data.data) {
+          if (window.Android && typeof window.Android.decryptAppPayload === 'function') {
+            const decStr = window.Android.decryptAppPayload(data.data);
+            if (decStr) {
+              try {
+                data = JSON.parse(decStr);
+              } catch (e) {}
+            }
+          }
+        }
+
+        if (data.status === "MAINTENANCE") {
+          statusMsg.textContent = '';
+          showWebMaintenanceModal(data.message || "Panel under maintenance! Join Telegram for updates.", data.download_link);
+          return;
+        }
+
+        if (data.status === "OUTDATED") {
+          statusMsg.textContent = '';
+          showWebUpdateModal(data.message || "App version outdated! Please update to continue.", data.download_link, data.version);
+          return;
+        }
+
+        if (data.status === "SUCCESS") {
+          if (document.getElementById('chk-remember-key').checked) {
+            localStorage.setItem(APP_CONFIG.storageKey, keyInput);
+          } else {
+            localStorage.removeItem(APP_CONFIG.storageKey);
+          }
+
+          statusMsg.className = 'status success';
+          statusMsg.textContent = 'Access granted. Welcome back!';
+          verifiedSession = data;
+          showSuccessPopup(data);
+        } else {
+          statusMsg.textContent = '';
+          showError(data.message || "Invalid or Expired License Key!");
+        }
+      } catch (err) {
+        statusMsg.textContent = '';
+        showError("Server unreachable! Check internet connection.");
+      } finally {
+        btn.disabled = false;
+        btnText.innerText = "LOGIN";
+      }
+    }
+
+    // Display Error Alert
+    function showError(msg) {
+      const errBox = document.getElementById('app-error-box');
+      const errText = document.getElementById('app-error-text');
+      errText.innerText = msg;
+      errBox.classList.remove('hidden');
+
+      const card = document.getElementById('glass-card-box');
+      if (card) {
+        card.classList.remove('shake-anim');
+        void card.offsetWidth;
+        card.classList.add('shake-anim');
+      }
+    }
+
+    let popupTimerInterval = null;
+
+    // Trigger Success Popup Modal
+    function showSuccessPopup(data) {
+      if (popupTimerInterval) clearInterval(popupTimerInterval);
+
+      document.getElementById('pop-tier').innerText = data.tier || "VIP Lifetime";
+      document.getElementById('pop-seller').innerText = data.seller || "PRIME MODS";
+
+      const expElem = document.getElementById('pop-expiry');
+      if (data.expires_at && data.expires !== "Never" && !data.expires?.includes("Permanent")) {
+        const expTime = new Date(data.expires_at).getTime();
+        function updateTick() {
+          const ms = expTime - Date.now();
+          if (ms <= 0) {
+            expElem.innerText = "Expired";
+            expElem.className = "text-rose-500 font-bold";
+            if (popupTimerInterval) clearInterval(popupTimerInterval);
+            return;
+          }
+          const totalSecs = Math.floor(ms / 1000);
+          const h = Math.floor(totalSecs / 3600);
+          const m = Math.floor((totalSecs % 3600) / 60);
+          const s = totalSecs % 60;
+          let timeStr = "";
+          if (h >= 24) {
+            const d = Math.floor(h / 24);
+            timeStr = `${d}d ${h % 24}h ${m}m ${s}s`;
+          } else if (h > 0) {
+            timeStr = `${h}h ${m}m ${s}s`;
+          } else {
+            timeStr = `${m}m ${s}s`;
+          }
+          expElem.innerText = `${timeStr} left`;
+        }
+        updateTick();
+        popupTimerInterval = setInterval(updateTick, 1000);
+      } else {
+        expElem.innerText = data.expires || "Never";
+      }
+
+      const noticeText = (data.notes && data.notes.trim()) ? data.notes.trim() : (data.announcement ? data.announcement.trim() : "");
+      if (noticeText) {
+        document.getElementById('pop-motd-text').innerText = noticeText;
+        document.getElementById('pop-motd-container').classList.remove('hidden');
+      } else {
+        document.getElementById('pop-motd-container').classList.add('hidden');
+      }
+
+      const modal = document.getElementById('success-popup');
+      const content = document.getElementById('popup-content');
+
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+      }, 30);
+    }
+
+    // Launch Mod
+    function launchAppMod() {
+      const encToken = (verifiedSession && verifiedSession.enc_token) ? verifiedSession.enc_token : "";
+      const key = (verifiedSession && verifiedSession.key) ? verifiedSession.key : "";
+      const tier = (verifiedSession && verifiedSession.tier) ? verifiedSession.tier : "";
+      const expires = (verifiedSession && verifiedSession.expires) ? verifiedSession.expires : "";
+      const seller = (verifiedSession && verifiedSession.seller) ? verifiedSession.seller : "PRIME MODS";
+      const sessionSalt = (verifiedSession && verifiedSession.session_salt) ? verifiedSession.session_salt : "";
+
+      if (window.Android) {
+        if (typeof window.Android.onLoginSuccessWithSalt === 'function') {
+          window.Android.onLoginSuccessWithSalt(encToken, key, tier, expires, seller, sessionSalt);
+          return;
+        }
+        if (typeof window.Android.onLoginSuccess === 'function') {
+          window.Android.onLoginSuccess(encToken, key, tier, expires, seller);
+          return;
+        }
+        if (typeof window.Android.onLoginSuccessEncrypted === 'function') {
+          window.Android.onLoginSuccessEncrypted(encToken);
+          return;
+        }
+      }
+
+      alert(`[SUCCESS] VIP ACCESS ACTIVATED!\n\nPlan: ${tier}\nExpires: ${expires}\n\nAES-256 Dynamic Session Token:\n${encToken}`);
+
+      const modal = document.getElementById('success-popup');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.add('opacity-0');
+      }
+    }
+  </script>
+</body>
+</html>
