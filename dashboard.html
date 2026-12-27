@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRIME LEGIT CONTROL CENTER - VIP DASHBOARD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff5fa2;
+      --pink-light: #ffd6e8;
+      --blue: #4a7dff;
+      --blue-light: #cfe0ff;
+      --text: #2b2140;
+      --muted: #7a7a90;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Segoe UI', 'Poppins', Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 15%, var(--pink-light) 0%, transparent 42%),
+        radial-gradient(circle at 90% 10%, var(--blue-light) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, #ffe9f3 0%, transparent 50%),
+        linear-gradient(135deg, #f7f9ff 0%, #fff0f7 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Soft Ambient Blobs (GPU-friendly fixed layer) */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-blob-1 { width: 360px; height: 360px; background: var(--pink); top: -120px; left: -100px; }
+    .bg-blob-2 { width: 320px; height: 320px; background: var(--blue); bottom: -100px; right: -80px; }
+
+    /* Glassmorphic Card (lightweight, no heavy blur on scrolling tables) */
+    .prime-card {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      box-shadow:
+        0 16px 40px rgba(100, 80, 180, 0.10),
+        0 2px 8px rgba(255, 95, 162, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      position: relative;
+    }
+
+    .prime-glass-bar {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(242, 216, 232, 0.8);
+    }
+
+    /* Primary Gradient Button (matches app_login.html) */
+    .prime-btn {
+      background: linear-gradient(90deg, var(--pink), var(--blue));
+      background-size: 200% 100%;
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(255, 95, 162, 0.30);
+      transition: background-position 0.35s ease, transform 0.15s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .prime-btn:hover:not(:disabled) {
+      background-position: 100% 0;
+      box-shadow: 0 14px 28px rgba(74, 125, 255, 0.36);
+      transform: translateY(-1px);
+    }
+    .prime-btn:active:not(:disabled) { transform: scale(0.98); }
+    .prime-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .prime-btn-soft {
+      background: #ffffff;
+      border: 2px solid #f2d8e8;
+      color: var(--text);
+      border-radius: 14px;
+      font-weight: 700;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s, background 0.2s;
+      cursor: pointer;
+    }
+    .prime-btn-soft:hover {
+      border-color: var(--pink);
+      background: #fff7fb;
+      box-shadow: 0 6px 16px rgba(255, 95, 162, 0.15);
+      transform: translateY(-1px);
+    }
+    .prime-btn-soft:active { transform: scale(0.98); }
+
+    /* Inputs / Selects / Textareas */
+    .prime-input {
+      background: #ffffff;
+      border: 2px solid #f2d8e8;
+      border-radius: 16px;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .prime-input::placeholder { color: #b7aecb; }
+    .prime-input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 95, 162, 0.14);
+    }
+
+    /* Sidebar Navigation Active State */
+    .nav-btn {
+      color: #6b5e84;
+      border-radius: 14px;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .nav-btn:hover {
+      background: rgba(255, 95, 162, 0.08);
+      color: var(--pink);
+    }
+    .nav-btn-active {
+      background: linear-gradient(90deg, rgba(255, 95, 162, 0.14) 0%, rgba(74, 125, 255, 0.10) 100%);
+      border-left: 3px solid var(--pink);
+      color: var(--pink) !important;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(255, 95, 162, 0.10);
+    }
+
+    /* High-Performance Scrollable Table */
+    .table-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .table-prime-row {
+      border-bottom: 1px solid #f3eaf5;
+      content-visibility: auto;
+      contain-intrinsic-size: 68px;
+    }
+    .table-prime-row:hover {
+      background-color: #fff6fb;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--pink), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f7f3fa; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(var(--pink), var(--blue)); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+
+  <!-- ========================================================================= -->
+  <!-- SIDEBAR NAVIGATION -->
+  <!-- ========================================================================= -->
+  <aside class="w-full md:w-64 prime-glass-bar border-b md:border-b-0 md:border-r flex flex-col justify-between z-30 shrink-0">
+
+    <div>
+      <!-- Brand Logo / Header -->
+      <div class="p-5 border-b border-[#f2d8e8]/70 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#ff5fa2] to-[#4a7dff] flex items-center justify-center text-white font-extrabold text-base shadow-[0_8px_20px_rgba(255,95,162,0.35)]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 6V12C4 16.5 7.4 20.7 12 22C16.6 20.7 20 16.5 20 12V6L12 2Z" fill="white" opacity="0.95"/>
+              <path d="M9 12.5L11 14.5L15.5 9.5" stroke="#ff5fa2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-sm tracking-wide gradient-text">PRIME LEGIT</h1>
+            <p class="text-[10px] text-[#7a7a90] font-semibold tracking-wider uppercase">VIP Command Nexus</p>
+          </div>
+        </div>
+        <span id="sidebar-role-badge" class="text-[9px] font-bold px-2.5 py-0.5 rounded-full font-mono border">
+          OWNER
+        </span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-3 space-y-1 text-xs font-semibold">
+
+        <button onclick="switchTab('overview')" id="tab-btn-overview" class="nav-btn nav-btn-active w-full flex items-center gap-3 px-3.5 py-2.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span>Dashboard Overview</span>
+        </button>
+
+        <button onclick="switchTab('create-key')" id="tab-btn-create-key" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span>Generate New Keys</span>
+        </button>
+
+        <button onclick="switchTab('manage-keys')" id="tab-btn-manage-keys" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+          <span>Manage All Keys</span>
+          <span id="sidebar-keys-count" class="ml-auto bg-[#fff0f7] border border-[#ffd6e8] text-[10px] px-2 py-0.5 rounded-full font-mono text-[#ff5fa2] font-bold">0</span>
+        </button>
+
+        <!-- Owner Only Section -->
+        <div id="sidebar-owner-section" class="pt-3 mt-3 border-t border-[#f2d8e8]/70">
+          <div class="px-3.5 pb-1.5 text-[10px] uppercase tracking-wider text-[#a06ab5] font-bold">Reseller Control</div>
+
+          <button onclick="switchTab('add-reseller')" id="tab-btn-add-reseller" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+            <span>Add Reseller</span>
+          </button>
+
+          <button onclick="switchTab('manage-resellers')" id="tab-btn-manage-resellers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span>Manage Resellers</span>
+          </button>
+
+          <div class="px-3.5 pt-3 pb-1.5 text-[10px] uppercase tracking-wider text-[#a06ab5] font-bold">System</div>
+          <button onclick="switchTab('bulk-generator')" id="tab-btn-bulk-generator" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <span>Bulk Key Generator</span>
+          </button>
+          <button onclick="switchTab('server-settings')" id="tab-btn-server-settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Server &amp; App Config</span>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+
+    <!-- User / Session Footer -->
+    <div class="p-4 border-t border-[#f2d8e8]/70 bg-white/60">
+      <div class="p-3 rounded-2xl bg-white border border-[#f2d8e8] shadow-sm mb-3">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#ff5fa2] to-[#4a7dff] flex items-center justify-center text-white shrink-0 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          </div>
+          <div class="truncate">
+            <p id="footer-user-role" class="text-xs font-bold text-[#2b2140] truncate">Owner Master</p>
+            <p id="footer-user-key" class="text-[10px] text-[#ff5fa2] font-mono truncate font-semibold">Active Session</p>
+          </div>
+        </div>
+      </div>
+      <button onclick="handleLogout()" class="w-full py-2.5 bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white text-xs font-bold rounded-2xl border border-rose-200 transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        <span>Logout Session</span>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN WORKSPACE -->
+  <!-- ========================================================================= -->
+  <main class="flex-1 flex flex-col min-w-0 z-10">
+
+    <!-- Top Action Bar -->
+    <header class="h-16 border-b px-4 sm:px-8 flex items-center justify-between prime-glass-bar sticky top-0 z-20">
+      <div class="flex items-center gap-3">
+        <h2 id="page-title" class="font-extrabold text-base sm:text-lg text-[#2b2140]">
+          Dashboard Overview
+        </h2>
+        <span id="role-pill" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
+          LIVE
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="refreshData()" class="prime-btn-soft px-4 py-2 text-xs flex items-center gap-1.5 text-[#4a7dff]">
+          <svg id="refresh-spinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Sync Database</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO CLUSTER BANNER -->
+    <div class="px-4 sm:px-8 pt-6">
+      <div class="prime-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fff0f7] border border-[#ffd6e8] text-[10px] font-bold tracking-widest uppercase text-[#ff5fa2] mb-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>VIP LEGIT CLUSTER &bull; PAID EDITION</span>
+          </div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#2b2140] uppercase">
+              PRIME <span class="gradient-text">LEGIT</span>
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#eef3ff] border border-[#cfe0ff] text-[10px] font-mono font-bold text-[#4a7dff] uppercase">v2.0 MASTER</span>
+          </div>
+          <p class="text-xs text-[#7a7a90] mt-1 font-medium">Autonomous License Engine &bull; Realtime HWID Integrity &bull; Z1 Edge Defense</p>
+        </div>
+
+        <div class="shrink-0">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-mono">
+            <span class="text-[#7a7a90]">STATUS:</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-emerald-600 font-bold tracking-wider">SECURE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Workspace Views -->
+    <div class="p-4 sm:p-8 space-y-6">
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: OVERVIEW -->
+      <!-- =================================================================== -->
+      <section id="view-overview" class="space-y-6">
+
+        <!-- Quick Stats Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="prime-card p-5">
+            <div class="flex items-center justify-between text-[#7a7a90] mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#a06ab5]">Total Active Keys</span>
+              <span class="w-9 h-9 rounded-xl bg-[#fff0f7] text-[#ff5fa2] flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+              </span>
+            </div>
+            <p id="stat-total-keys" class="text-3xl font-extrabold gradient-text">0</p>
+            <p class="text-[11px] text-[#7a7a90] mt-1 font-medium">Active Client Licenses</p>
+          </div>
+
+          <div class="prime-card p-5">
+            <div class="flex items-center justify-between text-[#7a7a90] mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#4a7dff]">Connected Devices</span>
+              <span class="w-9 h-9 rounded-xl bg-[#eef3ff] text-[#4a7dff] flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+              </span>
+            </div>
+            <p id="stat-bound-devices" class="text-3xl font-extrabold text-[#4a7dff]">0</p>
+            <p class="text-[11px] text-[#7a7a90] mt-1 font-medium">Live Devices Online</p>
+          </div>
+
+          <div class="prime-card p-5">
+            <div class="flex items-center justify-between text-[#7a7a90] mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#a06ab5]">Registered Resellers</span>
+              <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              </span>
+            </div>
+            <p id="stat-total-resellers" class="text-3xl font-extrabold text-purple-600">0</p>
+            <p class="text-[11px] text-[#7a7a90] mt-1 font-medium">Authorized Distributors</p>
+          </div>
+
+          <div class="prime-card p-5">
+            <div class="flex items-center justify-between text-[#7a7a90] mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Cloudflare Gateway</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+            </div>
+            <p class="text-2xl font-extrabold text-emerald-600 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              ONLINE
+            </p>
+            <p class="text-[11px] text-[#7a7a90] mt-1 font-mono truncate" id="stat-worker-domain">jaat-auth.workers.dev</p>
+          </div>
+        </div>
+
+        <!-- Quick Jump Panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="prime-card p-6">
+            <h3 class="font-extrabold text-sm gradient-text uppercase tracking-wider mb-1.5 flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#ff5fa2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              <span>Quick Key Generator</span>
+            </h3>
+            <p class="text-xs text-[#7a7a90] mb-4">Quickly generate 1 random <code class="text-[#ff5fa2] font-bold">LEGIT-</code> key with predefined durations.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <button onclick="quickGenerate('2 Hours')" class="prime-btn-soft py-3 px-2 flex flex-col items-center justify-center gap-1">
+                <span class="text-[#ff5fa2] font-extrabold text-sm">+2H</span>
+                <span class="text-[10px] text-[#7a7a90]">Trial Pass</span>
+              </button>
+              <button onclick="quickGenerate('1 Day')" class="prime-btn-soft py-3 px-2 flex flex-col items-center justify-center gap-1">
+                <span class="text-[#ff5fa2] font-extrabold text-sm">+1D</span>
+                <span class="text-[10px] text-[#7a7a90]">24h Timer</span>
+              </button>
+              <button onclick="quickGenerate('7 Days')" class="prime-btn-soft py-3 px-2 flex flex-col items-center justify-center gap-1">
+                <span class="text-[#4a7dff] font-extrabold text-sm">+7D</span>
+                <span class="text-[10px] text-[#7a7a90]">1 Week</span>
+              </button>
+              <button onclick="quickGenerate('30 Days')" class="prime-btn-soft py-3 px-2 flex flex-col items-center justify-center gap-1">
+                <span class="text-[#4a7dff] font-extrabold text-sm">+30D</span>
+                <span class="text-[10px] text-[#7a7a90]">1 Month</span>
+              </button>
+              <button id="quick-btn-lifetime" onclick="quickGenerate('Lifetime')" class="prime-btn py-3 px-2 flex flex-col items-center justify-center gap-1 rounded-2xl">
+                <span class="text-white font-extrabold text-sm">♾️ LIFE</span>
+                <span class="text-[10px] text-white/90">Permanent</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="prime-card p-6">
+            <h3 class="font-extrabold text-sm text-[#4a7dff] uppercase tracking-wider mb-2.5 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+              <span>Server Announcement (MOTD)</span>
+            </h3>
+            <p id="motd-preview" class="text-xs text-[#2b2140] font-mono bg-[#f8faff] p-4 rounded-2xl border border-[#cfe0ff]">
+              Loading current server message...
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: CREATE KEYS -->
+      <!-- =================================================================== -->
+      <section id="view-create-key" class="hidden space-y-6">
+        <div class="prime-card p-6 sm:p-8 max-w-3xl">
+          <div class="border-b border-[#f2d8e8] pb-4 mb-6">
+            <h3 class="text-lg font-extrabold gradient-text">GENERATE ACCESS KEYS</h3>
+            <p class="text-xs text-[#7a7a90] mt-1">Create single or bulk keys with strict hardware lock and expiry timers.</p>
+          </div>
+
+          <form id="form-create-key" onsubmit="handleCreateKey(event)" class="space-y-5">
+
+            <!-- Key Name / Random -->
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">License Key String</label>
+              <div class="flex gap-2.5">
+                <input type="text" id="gen-key-input" placeholder="Enter license key string or click Randomize..." class="prime-input flex-1 px-4 py-3 text-xs font-mono">
+                <button type="button" onclick="fillRandomKey()" class="prime-btn-soft px-5 py-3 text-[#ff5fa2] text-xs flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                  <span>Randomize</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Duration Selection -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Plan Duration (Countdown Timer)</label>
+                <select id="gen-duration-select" onchange="updateDurationPreview()" class="prime-input w-full px-4 py-3 text-xs font-mono">
+                  <option value="2h">2 Hours Pass (Trial Key)</option>
+                  <option value="6h">6 Hours Pass</option>
+                  <option value="12h">12 Hours Pass</option>
+                  <option value="1d" selected>1 Day Pass (Exact 24 Hours Countdown)</option>
+                  <option value="2d">2 Days Pass (48 Hours)</option>
+                  <option value="3d">3 Days Pass (72 Hours)</option>
+                  <option value="7d">7 Days Pass (168 Hours)</option>
+                  <option value="15d">15 Days Pass</option>
+                  <option value="30d">30 Days Pass</option>
+                  <option id="opt-duration-60d" value="60d">60 Days Pass</option>
+                  <option id="opt-duration-lifetime" value="Lifetime">Unlimited Lifetime Access</option>
+                </select>
+              </div>
+
+              <!-- Hardware Device Lock Limit -->
+              <div>
+                <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Device Lock (HWID)</label>
+                <select id="gen-device-limit" class="prime-input w-full px-4 py-3 text-xs font-mono">
+                  <option value="1">1 Device (Locked to First Login HWID)</option>
+                  <option id="opt-device-2" value="2">2 Devices Maximum</option>
+                  <option id="opt-device-unlimited" value="unlimited">Unlimited Devices (No HWID Lock)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Customer Tag / Notes -->
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Buyer Notes / Customer Tag (Optional)</label>
+              <input type="text" id="gen-notes-input" placeholder="Enter custom note here (e.g. Buyer Name / Note)..." class="prime-input w-full px-4 py-3 text-xs font-mono">
+            </div>
+
+            <!-- Sold By / Distributor Tag -->
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Sold By / Distributor Name (Anti-Leak Watermark)</label>
+              <input type="text" id="gen-seller-input" placeholder="Enter seller / brand name here..." class="prime-input w-full px-4 py-3 text-xs font-mono">
+              <p class="text-[10px] text-[#7a7a90] mt-1.5 flex items-center gap-1">
+                <span class="text-[#4a7dff]">ℹ️</span> This distributor name will be permanently displayed inside the user's mobile app login to prevent key leaking.
+              </p>
+            </div>
+
+            <!-- Expiry Preview Box -->
+            <div class="bg-[#fff7fb] p-4 rounded-2xl border border-[#ffd6e8] flex items-center justify-between text-xs font-mono flex-wrap gap-2">
+              <span class="text-[#7a7a90] font-semibold">Calculated Expiration:</span>
+              <span id="preview-calculated-expiry" class="text-emerald-600 font-bold">Calculating...</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="btn-submit-key" class="prime-btn w-full py-3.5 text-xs tracking-wider uppercase">
+              COMMIT &amp; GENERATE KEY
+            </button>
+
+          </form>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: MANAGE KEYS (ZERO-LAG PAGINATED + IN-PLACE TIMERS) -->
+      <!-- =================================================================== -->
+      <section id="view-manage-keys" class="hidden space-y-4">
+
+        <!-- Search & Filter Bar -->
+        <div class="prime-card p-4 flex flex-col lg:flex-row items-center justify-between gap-3">
+          <div class="relative w-full lg:w-80">
+            <input type="text" id="search-key-input" oninput="debouncedFilterKeys()" placeholder="Search key name, seller or notes..." class="prime-input w-full pl-10 pr-3 py-2.5 text-xs font-mono">
+            <svg class="w-4 h-4 text-[#ff5fa2] absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full lg:w-auto justify-end flex-wrap">
+            <select id="filter-tier-select" onchange="filterKeysTable()" class="prime-input px-3.5 py-2.5 text-xs font-mono">
+              <option value="all">All Plans</option>
+              <option value="Lifetime">Lifetime</option>
+              <option value="30">30 Days</option>
+              <option value="15">15 Days</option>
+              <option value="7">7 Days</option>
+              <option value="3">3 Days</option>
+              <option value="1">1 Day</option>
+            </select>
+
+            <select id="keys-page-size" onchange="changePageSize(this.value)" class="prime-input px-3 py-2.5 text-xs font-mono" title="Keys per page (prevents scroll lag)">
+              <option value="50" selected>50 / page</option>
+              <option value="100">100 / page</option>
+              <option value="250">250 / page</option>
+              <option value="999999">Show All</option>
+            </select>
+
+            <!-- OWNER ONLY: Bulk Delete Keys Buttons -->
+            <div id="owner-keys-bulk-actions" class="items-center gap-2 hidden">
+              <button onclick="actionDeleteKeyList()" class="px-3.5 py-2 bg-purple-50 hover:bg-purple-500 text-purple-700 hover:text-white border border-purple-200 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="Paste specific keys to delete">
+                <span>Delete List</span>
+              </button>
+              <button onclick="actionDeleteExpiredKeys()" class="px-3.5 py-2 bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border border-amber-200 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="Delete all expired keys at once">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Delete Expired</span>
+              </button>
+              <button onclick="actionDeleteAllKeys()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white border border-rose-200 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="Permanently delete all keys from registry">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                <span>Delete All</span>
+              </button>
+            </div>
+
+            <button onclick="refreshData()" class="prime-btn-soft p-2.5 text-[#4a7dff]" title="Refresh Table">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Keys Table Container (No backdrop-filter for ultra-smooth scroll) -->
+        <div class="bg-white/95 rounded-3xl overflow-hidden border border-[#f2d8e8] shadow-[0_14px_34px_rgba(100,80,180,0.08)]">
+          <div class="table-scroll-wrap">
+            <table class="w-full text-left text-xs font-mono">
+              <thead class="bg-[#fdf6fa] text-[#a06ab5] border-b border-[#f2d8e8] uppercase text-[11px] tracking-wider font-bold">
+                <tr>
+                  <th class="py-4 px-5">🔑 License Key &amp; Info</th>
+                  <th class="py-4 px-4">💎 Plan / Tier</th>
+                  <th class="py-4 px-4">⏳ Time Remaining</th>
+                  <th class="py-4 px-4">📱 Connected Devices</th>
+                  <th class="py-4 px-4">⚡ Status</th>
+                  <th class="py-4 px-5 text-right">⚙️ Actions</th>
+                </tr>
+              </thead>
+              <tbody id="keys-table-rows">
+                <tr>
+                  <td colspan="6" class="p-8 text-center text-[#7a7a90]">
+                    <span>Synchronizing license registry...</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div id="keys-pagination-bar" class="px-5 py-3.5 bg-[#fdf8fc] border-t border-[#f2d8e8] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <span id="keys-page-info" class="text-[#7a7a90] font-mono">Showing 0 keys</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="prevKeysPage()" id="btn-prev-page" class="prime-btn-soft px-3.5 py-1.5 text-xs disabled:opacity-40">← Prev</button>
+              <span id="keys-page-num" class="px-3 py-1 rounded-xl bg-white border border-[#f2d8e8] font-mono font-bold text-[#ff5fa2]">1 / 1</span>
+              <button type="button" onclick="nextKeysPage()" id="btn-next-page" class="prime-btn-soft px-3.5 py-1.5 text-xs disabled:opacity-40">Next →</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 4: ADD RESELLER (OWNER ONLY) -->
+      <!-- =================================================================== -->
+      <section id="view-add-reseller" class="hidden space-y-6">
+        <div class="prime-card p-6 sm:p-8 max-w-2xl">
+          <div class="border-b border-[#f2d8e8] pb-4 mb-6">
+            <h3 class="text-lg font-extrabold gradient-text">ADD AUTHORIZED RESELLER</h3>
+            <p class="text-xs text-[#7a7a90] mt-1">Authorize a new reseller key and assign key generation credits.</p>
+          </div>
+
+          <form id="form-add-reseller" onsubmit="handleAddReseller(event)" class="space-y-5">
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Reseller Access Key / Login ID</label>
+              <div class="flex gap-2.5">
+                <input type="text" id="reseller-key-input" placeholder="Enter reseller account key..." class="prime-input flex-1 px-4 py-3 text-xs font-mono">
+                <button type="button" onclick="fillRandomResellerKey()" class="prime-btn-soft px-5 py-3 text-[#4a7dff] text-xs flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                  <span>Auto Key</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Assigned Key Credits</label>
+                <input type="number" id="reseller-credits-input" value="50" min="1" max="9999" class="prime-input w-full px-4 py-3 text-xs font-mono">
+                <p class="text-[10px] text-[#7a7a90] mt-1.5">Kitni keys ye reseller generate kar sakega.</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Reseller Validity</label>
+                <select id="reseller-validity-select" class="prime-input w-full px-4 py-3 text-xs font-mono">
+                  <option value="30">30 Days</option>
+                  <option value="60">60 Days</option>
+                  <option value="90">90 Days</option>
+                  <option value="Lifetime" selected>Permanent / Lifetime</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-submit-reseller" class="prime-btn w-full py-3.5 text-xs tracking-wider uppercase">
+              REGISTER RESELLER
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 5: MANAGE RESELLERS (OWNER ONLY) -->
+      <!-- =================================================================== -->
+      <section id="view-manage-resellers" class="hidden space-y-4">
+        <div class="bg-white/95 rounded-3xl overflow-hidden border border-[#f2d8e8] shadow-[0_14px_34px_rgba(100,80,180,0.08)]">
+          <div class="p-5 border-b border-[#f2d8e8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fdf6fa]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5fa2]"></span>
+              <h3 class="text-sm font-extrabold gradient-text tracking-wider">ACTIVE RESELLERS REGISTRY</h3>
+              <span id="reseller-count-pill" class="ml-2 text-xs bg-white border border-[#ffd6e8] text-[#ff5fa2] font-mono px-3 py-1 rounded-full font-bold">0 Resellers</span>
+            </div>
+
+            <!-- OWNER ONLY: Bulk Delete Resellers Buttons -->
+            <div id="owner-resellers-bulk-actions" class="items-center gap-2 hidden">
+              <button onclick="actionDeleteExpiredResellers()" class="px-3.5 py-2 bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border border-amber-200 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="Delete expired resellers">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Delete Expired</span>
+              </button>
+              <button onclick="actionDeleteAllResellers()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white border border-rose-200 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer" title="Delete all resellers">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                <span>Delete All</span>
+              </button>
+            </div>
+          </div>
+          <div class="table-scroll-wrap">
+            <table class="w-full text-left text-xs font-mono">
+              <thead class="bg-[#fdf8fc] text-[#a06ab5] border-b border-[#f2d8e8] uppercase text-[11px] tracking-wider font-bold">
+                <tr>
+                  <th class="py-4 px-5">👑 Reseller Key</th>
+                  <th class="py-4 px-4">💳 Remaining Credits</th>
+                  <th class="py-4 px-4">⏳ Validity</th>
+                  <th class="py-4 px-4">⚡ Status</th>
+                  <th class="py-4 px-5 text-right">⚙️ Actions</th>
+                </tr>
+              </thead>
+              <tbody id="resellers-table-rows">
+                <tr>
+                  <td colspan="5" class="p-8 text-center text-[#7a7a90]">
+                    No resellers registered yet. Click "Add Reseller" to create one.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 6: SERVER & APP CONFIG (OWNER ONLY) -->
+      <!-- =================================================================== -->
+      <section id="view-server-settings" class="hidden space-y-6">
+        <div class="prime-card p-6 sm:p-8 max-w-3xl space-y-6">
+          <div class="border-b border-[#f2d8e8] pb-4">
+            <h3 class="text-lg font-extrabold gradient-text">SERVER &amp; MOBILE CHEAT ENGINE CONTROL</h3>
+            <p class="text-xs text-[#7a7a90] mt-1">Real-time Cloudflare master switches: control app maintenance, version enforcement, and individual cheat modules.</p>
+          </div>
+
+          <form id="form-server-settings" onsubmit="handleSaveSettings(event)" class="space-y-5">
+
+            <!-- Global Server Status -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#f8faff] rounded-2xl border border-[#cfe0ff]">
+              <div>
+                <p class="text-xs font-bold text-[#2b2140]">Cheat Server Status</p>
+                <p class="text-[11px] text-[#7a7a90]">Toggle whether application allows VIP logins or is under maintenance.</p>
+              </div>
+              <select id="setting-server-status" class="prime-input px-3.5 py-2 text-xs font-mono">
+                <option value="online">ONLINE (Normal Operation)</option>
+                <option value="maintenance">MAINTENANCE (Block Login &amp; Floating)</option>
+              </select>
+            </div>
+
+            <!-- Maintenance Alert Message -->
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Maintenance Message (Shown when server is under maintenance)</label>
+              <textarea id="setting-maint-msg" rows="2" placeholder="Enter maintenance message (e.g. Panel under maintenance! Join Telegram for updates)..." class="prime-input w-full p-3.5 text-xs font-mono"></textarea>
+            </div>
+
+            <!-- Cheat Feature Switches Grid -->
+            <div>
+              <label class="block text-xs font-bold text-[#4a7dff] uppercase tracking-wider mb-3">Remote Cheat Modules Control (Instant Kill-Switches)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+                <div class="p-3.5 bg-white rounded-2xl border border-[#f2d8e8] flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-[#2b2140]">Floating Menu Mod</p>
+                    <p class="text-[10px] text-[#7a7a90] font-mono">Master floating overlay</p>
+                  </div>
+                  <select id="setting-enable-floating" class="prime-input px-2.5 py-1.5 text-xs font-mono text-[#4a7dff] font-bold">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <div class="p-3.5 bg-white rounded-2xl border border-[#f2d8e8] flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-[#2b2140]">Aim Drag</p>
+                    <p class="text-[10px] text-[#7a7a90] font-mono">Button 1 Switch</p>
+                  </div>
+                  <select id="setting-enable-neck" class="prime-input px-2.5 py-1.5 text-xs font-mono text-[#4a7dff] font-bold">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <div class="p-3.5 bg-white rounded-2xl border border-[#f2d8e8] flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-[#2b2140]">Aimbot Hips</p>
+                    <p class="text-[10px] text-[#7a7a90] font-mono">Button 2 Switch</p>
+                  </div>
+                  <select id="setting-enable-body" class="prime-input px-2.5 py-1.5 text-xs font-mono text-[#4a7dff] font-bold">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <div class="p-3.5 bg-white rounded-2xl border border-[#f2d8e8] flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-[#2b2140]">Chams Master Switch</p>
+                    <p class="text-[10px] text-[#7a7a90] font-mono">Enable/Disable both Chams</p>
+                  </div>
+                  <select id="setting-enable-chams" class="prime-input px-2.5 py-1.5 text-xs font-mono text-[#4a7dff] font-bold">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <div class="p-3.5 bg-white rounded-2xl border border-[#f2d8e8] flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-[#2b2140]">Color Chams</p>
+                    <p class="text-[10px] text-[#7a7a90] font-mono">Location 1 Switch</p>
+                  </div>
+                  <select id="setting-enable-chams-pink" class="prime-input px-2.5 py-1.5 text-xs font-mono text-[#ff5fa2] font-bold">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <div class="p-3.5 bg-white rounded-2xl border border-[#f2d8e8] flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-[#2b2140]">3D Chams</p>
+                    <p class="text-[10px] text-[#7a7a90] font-mono">Location 2 Switch</p>
+                  </div>
+                  <select id="setting-enable-chams-3d" class="prime-input px-2.5 py-1.5 text-xs font-mono text-indigo-600 font-bold">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+                <div class="p-3.5 bg-white rounded-2xl border border-[#f2d8e8] flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold text-[#2b2140]">Magic Bullet Switch</p>
+                    <p class="text-[10px] text-[#7a7a90] font-mono">Enable/Disable Magic Bullet</p>
+                  </div>
+                  <select id="setting-enable-magic-bullet" class="prime-input px-2.5 py-1.5 text-xs font-mono text-purple-600 font-bold">
+                    <option value="true">ENABLED</option>
+                    <option value="false">DISABLED</option>
+                  </select>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- In-App Announcement (MOTD) -->
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">In-App Global Announcement (Broadcast)</label>
+              <textarea id="setting-motd-input" rows="2" placeholder="Enter message to broadcast inside user APK..." class="prime-input w-full p-3.5 text-xs font-mono"></textarea>
+            </div>
+
+            <!-- App Version & Update Alert -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Required App Version</label>
+                <input type="text" id="setting-version-input" value="12.0" placeholder="e.g. 12.0" class="prime-input w-full px-3.5 py-2.5 text-xs font-mono">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Download / Update Link</label>
+                <input type="text" id="setting-update-url" placeholder="Enter update download link (https://telegram.dog/...)..." class="prime-input w-full px-3.5 py-2.5 text-xs font-mono">
+              </div>
+            </div>
+
+            <!-- Outdated Version Alert Message -->
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Update Required Message (Shown if user has older version)</label>
+              <input type="text" id="setting-outdated-msg" placeholder="App version outdated! Please update to PRIME LEGIT to continue." class="prime-input w-full px-3.5 py-2.5 text-xs font-mono">
+            </div>
+
+            <!-- DYNAMIC ONLINE CODE MANAGER -->
+            <div class="p-4 sm:p-5 bg-[#f8faff] rounded-2xl border border-[#cfe0ff] space-y-4">
+              <div class="flex items-center justify-between border-b border-[#cfe0ff] pb-2">
+                <span class="text-xs font-extrabold text-[#4a7dff] uppercase tracking-widest">● Dynamic Online Code Manager</span>
+                <span class="text-[9px] font-mono px-2.5 py-0.5 rounded-full bg-white text-[#4a7dff] border border-[#cfe0ff] font-bold">v12.0 LIVE</span>
+              </div>
+
+              <!-- Aim Drag Offsets JSON -->
+              <div class="bg-white p-4 rounded-2xl border border-[#f2d8e8]">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="block text-xs font-bold text-[#ff5fa2] uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#ff5fa2]"></span>
+                    AIM DRAG OFFSETS
+                  </label>
+                  <button type="button" onclick="formatNeckOffsetsJson()" class="prime-btn-soft px-3 py-1 text-xs text-[#4a7dff]">
+                    Format JSON
+                  </button>
+                </div>
+                <textarea id="setting-neck-offsets" rows="4" placeholder="Enter Aim Drag Offsets Here..." class="prime-input w-full p-3.5 text-xs font-mono"></textarea>
+              </div>
+
+              <!-- Color Chams Rules -->
+              <div>
+                <label class="block text-xs font-bold text-[#ff5fa2] uppercase tracking-wider mb-2">
+                  COLOR CHAMS RULES
+                </label>
+                <textarea id="setting-chams-pink-rules" rows="3" placeholder="Enter Color Chams Rules Here..." class="prime-input w-full p-3.5 text-xs font-mono"></textarea>
+              </div>
+
+              <!-- 3D Chams Rules -->
+              <div>
+                <label class="block text-xs font-bold text-indigo-600 uppercase tracking-wider mb-2">
+                  3D CHAMS RULES
+                </label>
+                <textarea id="setting-chams-3d-rules" rows="3" placeholder="Enter 3D Chams Rules Here..." class="prime-input w-full p-3.5 text-xs font-mono"></textarea>
+              </div>
+
+              <!-- Magic Bullet Offsets JSON -->
+              <div class="bg-white p-4 rounded-2xl border border-[#f2d8e8]">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="block text-xs font-bold text-purple-600 uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+                    MAGIC BULLET OFFSETS
+                  </label>
+                </div>
+                <textarea id="setting-magic-bullet-offsets" rows="3" placeholder="Enter Magic Bullet Offsets Here..." class="prime-input w-full p-3.5 text-xs font-mono"></textarea>
+              </div>
+
+              <!-- Aimbot Hips Offsets JSON -->
+              <div>
+                <label class="block text-xs font-bold text-emerald-600 uppercase tracking-wider mb-2">
+                  AIMBOT HIPS OFFSETS
+                </label>
+                <textarea id="setting-body-offsets" rows="3" placeholder="Enter Aimbot Hips Offsets Here..." class="prime-input w-full p-3.5 text-xs font-mono"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-save-settings" class="prime-btn w-full py-3.5 text-xs tracking-wider uppercase">
+              SAVE SERVER &amp; CHEAT CONFIGURATION
+            </button>
+
+          </form>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 7: BULK KEY GENERATOR (OWNER ONLY) -->
+      <!-- =================================================================== -->
+      <section id="view-bulk-generator" class="hidden space-y-6">
+        <div class="prime-card p-6 sm:p-8 max-w-3xl space-y-5">
+          <div class="flex items-center justify-between border-b border-[#f2d8e8] pb-4 flex-wrap gap-2">
+            <h3 class="text-lg font-extrabold gradient-text">BULK KEY GENERATOR</h3>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#fff0f7] border border-[#ffd6e8] text-[#ff5fa2] font-mono">1 Device · Start on First Login</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Quantity</label>
+              <input type="number" id="bulk-count-input" min="1" max="200" value="50" class="prime-input w-full px-4 py-3 text-xs font-mono">
+              <div class="flex gap-2 mt-2">
+                <button type="button" onclick="setBulkCount(1)" class="prime-btn-soft px-3 py-1.5 text-[11px] font-bold">1</button>
+                <button type="button" onclick="setBulkCount(10)" class="prime-btn-soft px-3 py-1.5 text-[11px] font-bold">10</button>
+                <button type="button" onclick="setBulkCount(50)" class="prime-btn-soft px-3 py-1.5 text-[11px] font-bold">50</button>
+                <button type="button" onclick="setBulkCount(100)" class="prime-btn-soft px-3 py-1.5 text-[11px] font-bold">100</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#a06ab5] uppercase tracking-wider mb-2">Validity</label>
+              <select id="bulk-days-select" class="prime-input w-full px-4 py-3 text-xs font-mono">
+                <option value="1" selected>1 Day</option>
+                <option value="3">3 Days</option>
+                <option value="7">7 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="btn-bulk-generate" onclick="handleBulkGenerate()" class="prime-btn w-full py-3.5 text-xs tracking-wider uppercase">
+            GENERATE BULK KEYS
+          </button>
+
+          <div id="bulk-result-wrap" class="hidden space-y-3 pt-2">
+            <div class="flex items-center justify-between">
+              <span id="bulk-result-count" class="text-xs font-bold text-emerald-600 font-mono">0 Keys</span>
+            </div>
+            <textarea id="bulk-output-box" rows="10" readonly class="prime-input w-full p-4 text-xs font-mono leading-relaxed"></textarea>
+            <button type="button" id="btn-copy-bulk" onclick="copyBulkKeys()" class="prime-btn-soft w-full py-3 text-xs font-bold text-[#ff5fa2] uppercase tracking-wider">
+              COPY ALL KEYS
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- KEY CREATED POPUP MODAL (TELEGRAM COPY READY) -->
+  <!-- ========================================================================= -->
+  <div id="modal-key-success" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2b2140]/30 backdrop-blur-md hidden transition-all duration-300">
+    <div class="relative w-full max-w-md prime-card p-6 bg-white/95">
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-[#f2d8e8]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff5fa2] to-[#4a7dff] flex items-center justify-center text-white shadow-md">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 id="modal-key-title" class="text-xs font-extrabold gradient-text tracking-wider">KEY CREATED SUCCESSFULLY</h3>
+            <p class="text-[10px] text-[#7a7a90]">Ready to share &amp; copy for Telegram</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeKeyModal()" class="w-8 h-8 rounded-xl bg-[#fff0f7] hover:bg-[#ff5fa2] text-[#ff5fa2] hover:text-white flex items-center justify-center transition-all text-xs font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Formatted Card Preview (Telegram Style) -->
+      <div class="mt-4 p-4 rounded-2xl bg-[#f8faff] border border-[#cfe0ff] font-mono text-xs space-y-3 relative select-text">
+        <div class="text-[12px] font-bold text-[#4a7dff] tracking-wider flex items-center justify-between" id="preview-header-title">
+          <span>PRIME MODS VIP KEY</span>
+          <span class="text-[9px] px-2 py-0.5 rounded-full bg-white text-[#ff5fa2] border border-[#ffd6e8] font-bold">TG FORMAT</span>
+        </div>
+
+        <!-- Key Monospace Box with Quick Copy -->
+        <div class="p-3 rounded-2xl bg-white border border-[#f2d8e8] flex items-center justify-between gap-2">
+          <div class="overflow-hidden">
+            <span class="text-[#7a7a90] text-[10px] block mb-0.5 font-sans uppercase font-bold">LICENSE KEY -</span>
+            <code id="preview-key" class="text-[#ff5fa2] font-bold tracking-widest font-mono text-xs select-all">PRIME-XXXX-XXXX</code>
+          </div>
+          <button type="button" id="btn-copy-raw-key" onclick="copyRawKeyOnly()" class="prime-btn-soft px-3 py-1.5 text-[10px] text-[#4a7dff]">
+            Copy Key
+          </button>
+        </div>
+
+        <div class="space-y-2 text-[11px] pt-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[#7a7a90]">VALIDITY -</span>
+            <span id="preview-validity" class="text-emerald-600 font-bold">10 Nov 2026, 01:15 PM (1 Day)</span>
+          </div>
+
+          <div id="preview-credits-row" class="flex items-center justify-between hidden">
+            <span class="text-[#7a7a90]">CREDITS -</span>
+            <span id="preview-credits" class="text-amber-600 font-bold">50 Keys</span>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-[#7a7a90]">SELLER NAME -</span>
+            <span id="preview-seller" class="text-[#2b2140] font-bold">JAAT OP OFFICIAL</span>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-[#7a7a90]">OFFICIAL TG -</span>
+            <span id="preview-tg" class="text-[#4a7dff] font-bold">@PRIME_MODSX</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-[10px] text-[#7a7a90] mt-2.5">
+        ℹ️ Telegram me key monospace (<code>`KEY`</code>) block me jayegi, jisse buyer ek tap me key copy kar sakega.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="mt-5 flex items-center gap-2.5">
+        <button type="button" id="btn-copy-details" onclick="copyFullKeyDetails()" class="prime-btn flex-1 py-3 text-xs flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          <span id="btn-copy-details-text">COPY KEY DETAILS</span>
+        </button>
+
+        <button type="button" onclick="closeKeyModal()" class="prime-btn-soft px-6 py-3 text-xs text-[#7a7a90]">
+          OK
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- DASHBOARD ENGINE (JAVASCRIPT) -->
+  <!-- ========================================================================= -->
+  <script>
+    const CONFIG = {
+      workerUrl: "https://jaat-auth.hrrusher808.workers.dev",
+      storageKey: "JAAT_OP_KEY_SESSION"
+    };
+
+    let session = null;
+    let cachedData = { keys: {}, resellers: {}, settings: {} };
+    let currentKeysCache = [];
+    let currentPage = 1;
+    let pageSize = 50;
+    let searchDebounceTimer = null;
+
+    // =========================================================================
+    // INITIALIZATION & AUTHENTICATION GUARD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const stored = localStorage.getItem(CONFIG.storageKey);
+      if (!stored) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      try {
+        session = JSON.parse(stored);
+        if (!session || (!session.isOwner && !session.isReseller)) {
+          localStorage.removeItem(CONFIG.storageKey);
+          window.location.href = "index.html";
+          return;
+        }
+      } catch (e) {
+        localStorage.removeItem(CONFIG.storageKey);
+        window.location.href = "index.html";
+        return;
+      }
+
+      applyRoleUI();
+      updateDurationPreview();
+      refreshData();
+
+      window.addEventListener('focus', () => {
+        if (session && session.key) refreshData();
+      });
+      setInterval(() => {
+        if (session && session.key) refreshData();
+      }, 30000);
+    });
+
+    function applyRoleUI() {
+      const isOwner = session.isOwner;
+      const roleText = isOwner ? "Owner Master" : "Authorized Reseller";
+      const roleBadgeClass = isOwner
+        ? "bg-[#fff0f7] text-[#ff5fa2] border-[#ffd6e8]"
+        : "bg-[#eef3ff] text-[#4a7dff] border-[#cfe0ff]";
+
+      document.getElementById('sidebar-role-badge').innerText = isOwner ? "OWNER" : "RESELLER";
+      document.getElementById('sidebar-role-badge').className = `text-[9px] font-bold px-2.5 py-0.5 rounded-full font-mono border ${roleBadgeClass}`;
+
+      document.getElementById('footer-user-role').innerText = roleText;
+      document.getElementById('footer-user-key').innerText = session.key;
+
+      document.getElementById('role-pill').innerText = isOwner ? "OWNER CONSOLE" : "RESELLER CONSOLE";
+      document.getElementById('role-pill').className = `text-[10px] font-mono px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border ${roleBadgeClass}`;
+
+      const ownerSection = document.getElementById('sidebar-owner-section');
+      const ownerKeysBulk = document.getElementById('owner-keys-bulk-actions');
+      const ownerResellersBulk = document.getElementById('owner-resellers-bulk-actions');
+
+      if (!isOwner) {
+        if (ownerSection) ownerSection.style.display = 'none';
+        if (ownerKeysBulk) ownerKeysBulk.classList.add('hidden'), ownerKeysBulk.classList.remove('flex');
+        if (ownerResellersBulk) ownerResellersBulk.classList.add('hidden'), ownerResellersBulk.classList.remove('flex');
+
+        const quickLifeBtn = document.getElementById('quick-btn-lifetime');
+        if (quickLifeBtn) quickLifeBtn.style.display = 'none';
+        const optLife = document.getElementById('opt-duration-lifetime');
+        if (optLife) optLife.style.display = 'none';
+        const opt60d = document.getElementById('opt-duration-60d');
+        if (opt60d) opt60d.style.display = 'none';
+
+        const durSelect = document.getElementById('gen-duration-select');
+        if (durSelect && (durSelect.value === 'Lifetime' || durSelect.value === '60d')) {
+          durSelect.value = '1d';
+        }
+
+        const optDev2 = document.getElementById('opt-device-2');
+        if (optDev2) optDev2.style.display = 'none';
+        const optDevUnlim = document.getElementById('opt-device-unlimited');
+        if (optDevUnlim) optDevUnlim.style.display = 'none';
+        const devSelect = document.getElementById('gen-device-limit');
+        if (devSelect) {
+          devSelect.value = '1';
+          devSelect.disabled = true;
+        }
+      } else {
+        if (ownerSection) ownerSection.style.display = 'block';
+        if (ownerKeysBulk) ownerKeysBulk.classList.remove('hidden'), ownerKeysBulk.classList.add('flex');
+        if (ownerResellersBulk) ownerResellersBulk.classList.remove('hidden'), ownerResellersBulk.classList.add('flex');
+
+        const quickLifeBtn = document.getElementById('quick-btn-lifetime');
+        if (quickLifeBtn) quickLifeBtn.style.display = 'flex';
+        const optLife = document.getElementById('opt-duration-lifetime');
+        if (optLife) optLife.style.display = 'block';
+        const opt60d = document.getElementById('opt-duration-60d');
+        if (opt60d) opt60d.style.display = 'block';
+
+        const optDev2 = document.getElementById('opt-device-2');
+        if (optDev2) optDev2.style.display = 'block';
+        const optDevUnlim = document.getElementById('opt-device-unlimited');
+        if (optDevUnlim) optDevUnlim.style.display = 'block';
+        const devSelect = document.getElementById('gen-device-limit');
+        if (devSelect) devSelect.disabled = false;
+      }
+    }
+
+    function formatNeckOffsetsJson() {
+      const elem = document.getElementById('setting-neck-offsets');
+      if (!elem || !elem.value.trim()) return;
+      try {
+        const parsed = JSON.parse(elem.value.trim());
+        elem.value = JSON.stringify(parsed, null, 2);
+        alert("JSON syntax verified & formatted successfully!");
+      } catch (e) {
+        alert("Invalid JSON format! Please check syntax: " + e.message);
+      }
+    }
+
+    // =========================================================================
+    // TAB SWITCHER
+    // =========================================================================
+    function switchTab(tabId) {
+      const views = ['overview', 'create-key', 'manage-keys', 'add-reseller', 'manage-resellers', 'server-settings', 'bulk-generator'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const btn = document.getElementById(`tab-btn-${v}`);
+        if (el) el.classList.add('hidden');
+        if (btn) btn.classList.remove('nav-btn-active');
+      });
+
+      const activeView = document.getElementById(`view-${tabId}`);
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeView) activeView.classList.remove('hidden');
+      if (activeBtn) activeBtn.classList.add('nav-btn-active');
+
+      const titles = {
+        'overview': 'Dashboard Overview',
+        'create-key': 'Generate New Access Keys',
+        'manage-keys': 'Manage All License Keys',
+        'add-reseller': 'Register New Reseller',
+        'manage-resellers': 'Manage Reseller Network',
+        'server-settings': 'Server & Application Settings',
+        'bulk-generator': 'Bulk Key Generator'
+      };
+      document.getElementById('page-title').innerText = titles[tabId] || 'Dashboard';
+
+      if (tabId === 'server-settings' && cachedData.settings) {
+        const s = cachedData.settings;
+        if (document.getElementById('setting-server-status') && s.serverStatus) document.getElementById('setting-server-status').value = s.serverStatus;
+        if (document.getElementById('setting-maint-msg') && s.maintenanceMsg) document.getElementById('setting-maint-msg').value = s.maintenanceMsg;
+        if (document.getElementById('setting-motd-input') && s.announcement !== undefined) document.getElementById('setting-motd-input').value = s.announcement;
+        if (document.getElementById('setting-version-input') && s.appVersion) document.getElementById('setting-version-input').value = s.appVersion;
+        if (document.getElementById('setting-update-url') && s.updateUrl) document.getElementById('setting-update-url').value = s.updateUrl;
+        if (document.getElementById('setting-outdated-msg') && s.outdatedMsg) document.getElementById('setting-outdated-msg').value = s.outdatedMsg;
+
+        if (document.getElementById('setting-enable-floating') && s.enableFloating !== undefined) document.getElementById('setting-enable-floating').value = s.enableFloating ? 'true' : 'false';
+        if (document.getElementById('setting-enable-neck') && s.enableNeck !== undefined) document.getElementById('setting-enable-neck').value = s.enableNeck ? 'true' : 'false';
+        if (document.getElementById('setting-enable-body') && s.enableBody !== undefined) document.getElementById('setting-enable-body').value = s.enableBody ? 'true' : 'false';
+        if (document.getElementById('setting-enable-chams') && s.enableChams !== undefined) document.getElementById('setting-enable-chams').value = s.enableChams ? 'true' : 'false';
+        if (document.getElementById('setting-enable-chams-pink') && s.enableChamsPink !== undefined) document.getElementById('setting-enable-chams-pink').value = s.enableChamsPink ? 'true' : 'false';
+        if (document.getElementById('setting-enable-chams-3d') && s.enableChams3d !== undefined) document.getElementById('setting-enable-chams-3d').value = s.enableChams3d ? 'true' : 'false';
+        if (document.getElementById('setting-enable-magic-bullet') && s.enableMagicBullet !== undefined) document.getElementById('setting-enable-magic-bullet').value = s.enableMagicBullet ? 'true' : 'false';
+
+        if (document.getElementById('setting-neck-offsets')) {
+          let val = s.neckOffsets || '';
+          if (val) {
+            try {
+              const parsed = typeof val === 'string' ? JSON.parse(val) : val;
+              val = JSON.stringify(parsed, null, 2);
+            } catch(e) {}
+          }
+          document.getElementById('setting-neck-offsets').value = val;
+        }
+        if (document.getElementById('setting-magic-bullet-offsets')) {
+          let val = s.magicBulletOffsets || s.magicBulletRules || '';
+          if (val) {
+            try {
+              const parsed = typeof val === 'string' ? JSON.parse(val) : val;
+              val = JSON.stringify(parsed, null, 2);
+            } catch(e) {}
+          }
+          document.getElementById('setting-magic-bullet-offsets').value = val;
+        }
+        if (document.getElementById('setting-chams-pink-rules')) {
+          let val = s.chamsPinkRules || '';
+          if (!val && s.chamsPinkSearch && s.chamsPinkReplace) {
+            try {
+              val = JSON.stringify([{"search": s.chamsPinkSearch, "replace": s.chamsPinkReplace}], null, 2);
+            } catch(e) {}
+          }
+          document.getElementById('setting-chams-pink-rules').value = val;
+        }
+        if (document.getElementById('setting-chams-3d-rules')) {
+          document.getElementById('setting-chams-3d-rules').value = s.chams3dRules || '';
+        }
+        if (document.getElementById('setting-body-offsets')) {
+          document.getElementById('setting-body-offsets').value = s.bodyOffsets || '';
+        }
+      }
+    }
+
+    // =========================================================================
+    // CLOUDFLARE WORKER & DATABASE SYNC
+    // =========================================================================
+    async function refreshData() {
+      const spinner = document.getElementById('refresh-spinner');
+      if (spinner) spinner.classList.add('animate-spin');
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/list`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key })
+        });
+
+        if (res.status === 401 || res.status === 403 || !res.ok) {
+          alert("⚠️ SESSION TERMINATED!\n\nYour Admin / Reseller Key has been deleted or revoked from the database. Logging out immediately.");
+          sessionStorage.clear();
+          localStorage.removeItem(CONFIG.storageKey);
+          localStorage.removeItem("jaat_admin_session");
+          window.location.href = "index.html?terminated=1";
+          return;
+        }
+
+        const data = await res.json();
+        if (data.success === false) {
+          alert("⚠️ ACCESS REVOKED!\n\n" + (data.message || "Your access has been revoked."));
+          sessionStorage.clear();
+          localStorage.removeItem(CONFIG.storageKey);
+          localStorage.removeItem("jaat_admin_session");
+          window.location.href = "index.html?terminated=1";
+          return;
+        }
+
+        if (data.keys) cachedData.keys = data.keys;
+        if (data.resellers) cachedData.resellers = data.resellers;
+        if (data.settings) cachedData.settings = data.settings;
+      } catch (err) {
+        console.warn("Could not sync with worker, checking local cache.", err);
+      } finally {
+        if (spinner) spinner.classList.remove('animate-spin');
+        renderDashboard();
+      }
+    }
+
+    function getFilteredKeysEntries() {
+      const query = (document.getElementById('search-key-input')?.value || '').toLowerCase();
+      const tierFilter = document.getElementById('filter-tier-select')?.value || 'all';
+      const allEntries = Object.entries(cachedData.keys || {});
+
+      return allEntries.filter(([k, v]) => {
+        if (k === 'free_claims' || k === 'free_sessions' || k === 'settings' || k === 'resellers') return false;
+        const matchesQuery = !query || k.toLowerCase().includes(query)
+          || (v.hwid && v.hwid.toLowerCase().includes(query))
+          || (v.notes && v.notes.toLowerCase().includes(query))
+          || (v.seller && v.seller.toLowerCase().includes(query));
+        const matchesTier = tierFilter === 'all' || (v.tier && v.tier.includes(tierFilter));
+        return matchesQuery && matchesTier;
+      });
+    }
+
+    function renderDashboard() {
+      const keysList = Object.entries(cachedData.keys || {}).filter(([k]) =>
+        k !== 'free_claims' && k !== 'free_sessions' && k !== 'settings' && k !== 'resellers'
+      );
+      const resellersList = Object.entries(cachedData.resellers || {});
+
+      document.getElementById('stat-total-keys').innerText = keysList.length;
+      document.getElementById('sidebar-keys-count').innerText = keysList.length;
+      document.getElementById('stat-total-resellers').innerText = resellersList.length;
+
+      let totalConnectedDevices = 0;
+      keysList.forEach(([k, v]) => {
+        const devices = Array.isArray(v.activeDevices)
+          ? v.activeDevices
+          : (v.hwid ? v.hwid.split(',').map(s => s.trim()).filter(Boolean) : []);
+        totalConnectedDevices += devices.length;
+      });
+      document.getElementById('stat-bound-devices').innerText = totalConnectedDevices;
+
+      const motd = (cachedData.settings && cachedData.settings.announcement) || "System active. All protection modules online.";
+      document.getElementById('motd-preview').innerText = motd;
+
+      renderKeysTable(getFilteredKeysEntries());
+      renderResellersTable(resellersList);
+    }
+
+    function formatShortDate(d) {
+      if (!d || isNaN(d.getTime())) return "Unknown";
+      const istDate = new Date(d.getTime() + (5.5 * 3600 * 1000));
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      let hr = istDate.getUTCHours();
+      const ampm = hr >= 12 ? "PM" : "AM";
+      hr = hr % 12;
+      if (hr === 0) hr = 12;
+      const mn = istDate.getUTCMinutes().toString().padStart(2, '0');
+      return `${istDate.getUTCDate()} ${months[istDate.getUTCMonth()]}, ${hr}:${mn} ${ampm}`;
+    }
+
+    function formatRemainingTime(msLeft) {
+      if (msLeft <= 0) return "Expired";
+      const totalSecs = Math.floor(msLeft / 1000);
+      const h = Math.floor(totalSecs / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+      if (h >= 24) {
+        const d = Math.floor(h / 24);
+        return `${d}d ${h % 24}h ${m}m left`;
+      }
+      if (h > 0) return `${h}h ${m}m ${s}s left`;
+      return `${m}m ${s}s left`;
+    }
+
+    function changePageSize(newSize) {
+      pageSize = parseInt(newSize, 10) || 50;
+      currentPage = 1;
+      renderKeysTable(currentKeysCache);
+    }
+
+    function prevKeysPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        renderKeysTable(currentKeysCache);
+      }
+    }
+
+    function nextKeysPage() {
+      const totalPages = Math.max(1, Math.ceil((currentKeysCache?.length || 0) / pageSize));
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderKeysTable(currentKeysCache);
+      }
+    }
+
+    // Zero-Lag Paginated Keys Table Renderer (uses DocumentFragment)
+    function renderKeysTable(keysList) {
+      currentKeysCache = keysList || [];
+      const tbody = document.getElementById('keys-table-rows');
+      const totalCount = currentKeysCache.length;
+      const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const pageInfoEl = document.getElementById('keys-page-info');
+      const pageNumEl = document.getElementById('keys-page-num');
+      const prevBtn = document.getElementById('btn-prev-page');
+      const nextBtn = document.getElementById('btn-next-page');
+
+      if (totalCount === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-[#7a7a90] font-mono text-xs">No keys found in database. Click "Generate New Keys" to create one.</td></tr>';
+        if (pageInfoEl) pageInfoEl.innerText = 'Showing 0 keys';
+        if (pageNumEl) pageNumEl.innerText = '1 / 1';
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+        return;
+      }
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const endIdx = Math.min(startIdx + pageSize, totalCount);
+      const pageSlice = currentKeysCache.slice(startIdx, endIdx);
+
+      if (pageInfoEl) pageInfoEl.innerText = `Showing ${startIdx + 1}-${endIdx} of ${totalCount} keys`;
+      if (pageNumEl) pageNumEl.innerText = `${currentPage} / ${totalPages}`;
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+
+      const frag = document.createDocumentFragment();
+      const now = Date.now();
+
+      for (let i = 0; i < pageSlice.length; i++) {
+        const [keyName, keyData] = pageSlice[i];
+        const tr = document.createElement('tr');
+        tr.className = "table-prime-row";
+
+        const devicesList = Array.isArray(keyData.activeDevices)
+          ? keyData.activeDevices
+          : (keyData.hwid ? keyData.hwid.split(',').map(s => s.trim()).filter(Boolean) : []);
+        const count = devicesList.length;
+        const isUnlimited = keyData.deviceLimit === "unlimited";
+        const limitDisplay = isUnlimited ? "Unlimited" : (keyData.deviceLimit || "1");
+
+        let deviceBadge = '';
+        if (count === 0) {
+          deviceBadge = `<span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[#7a7a90] font-bold text-xs inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+            0 / ${limitDisplay} Connected
+          </span>`;
+        } else if (isUnlimited) {
+          deviceBadge = `<span class="px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 font-bold text-xs inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            ${count} Connected (Unlimited)
+          </span>`;
+        } else {
+          deviceBadge = `<span class="px-3 py-1 rounded-full bg-[#eef3ff] border border-[#cfe0ff] text-[#4a7dff] font-bold text-xs inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#4a7dff]"></span>
+            ${count} / ${limitDisplay} Connected
+          </span>`;
+        }
+
+        const isLifetime = (keyData.durationHours === null && (!keyData.expires || keyData.expires === "Never" || keyData.tier?.includes("Lifetime")));
+        const isActivated = Boolean(keyData.isActivated || keyData.activatedAt || (keyData.expires && !keyData.expires.includes("Not Activated") && !keyData.expires.includes("Unused") && keyData.expires !== "Never" && count > 0));
+
+        let statusBadge = '';
+        let expiryDisplay = '';
+
+        if (isLifetime) {
+          statusBadge = `<span class="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider bg-amber-50 text-amber-700 border border-amber-200 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>LIFETIME</span>`;
+          expiryDisplay = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-bold text-xs">♾️ Never (Lifetime)</span>`;
+        } else if (!isActivated) {
+          const hours = keyData.durationHours || 24;
+          const durStr = hours >= 24 ? `${Math.round(hours / 24)} Day(s) (${hours}h)` : `${hours} Hours`;
+          statusBadge = `<span class="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider bg-[#fff0f7] text-[#ff5fa2] border border-[#ffd6e8] inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#ff5fa2]"></span>
+            READY / UNUSED
+          </span>`;
+          expiryDisplay = `
+            <div class="space-y-0.5">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#fff0f7] border border-[#ffd6e8] text-[#ff5fa2] font-bold text-xs">
+                ⏱ ${durStr} Timer
+              </div>
+              <p class="text-[10px] text-[#7a7a90] font-mono mt-0.5">Starts on first login</p>
+            </div>
+          `;
+        } else {
+          const expDate = new Date(keyData.expires);
+          const expMs = expDate.getTime();
+          const msLeft = expMs - now;
+          const isExpired = (!isNaN(expMs) && msLeft <= 0) || keyData.status === "expired";
+
+          if (isExpired) {
+            statusBadge = `<span class="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider bg-rose-50 text-rose-600 border border-rose-200 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>EXPIRED</span>`;
+            expiryDisplay = `
+              <div class="space-y-0.5">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 font-bold text-xs">Expired</div>
+                <p class="text-[10px] text-rose-500 font-mono mt-0.5">Expired: ${formatShortDate(expDate)}</p>
+              </div>
+            `;
+          } else {
+            const timeStr = formatRemainingTime(msLeft);
+            statusBadge = `<span class="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              ACTIVE
+            </span>`;
+            expiryDisplay = `
+              <div class="space-y-0.5">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-xs">
+                  <span>⏳</span>
+                  <span class="live-countdown-text" data-exp-ms="${expMs}">${timeStr}</span>
+                </div>
+                <p class="text-[10px] text-[#7a7a90] font-mono mt-0.5">Exp: ${formatShortDate(expDate)}</p>
+              </div>
+            `;
+          }
+        }
+
+        const safeKeyAttr = keyName.replace(/'/g, "\\'");
+        tr.innerHTML = `
+          <td class="py-3.5 px-5">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="px-3 py-1.5 rounded-xl bg-[#fff5fa] border border-[#ffd6e8] text-[#ff5fa2] font-bold font-mono text-xs tracking-wider inline-flex items-center gap-2 cursor-pointer hover:border-[#ff5fa2]" onclick="navigator.clipboard.writeText('${safeKeyAttr}'); alert('Key copied to clipboard: ${safeKeyAttr}');" title="Click to copy key">
+                <span>${keyName}</span>
+                <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              </div>
+            </div>
+            ${keyData.seller ? `
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-mono font-semibold">
+                  ${keyData.seller}
+                </span>
+              </div>
+            ` : ''}
+            ${keyData.notes ? `<p class="text-[10px] text-[#7a7a90] font-mono mt-1 italic">${keyData.notes}</p>` : ''}
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#eef3ff] border border-[#cfe0ff] text-[#4a7dff] font-bold text-[11px] font-mono">
+              ${keyData.tier || 'VIP'}
+            </span>
+          </td>
+          <td class="py-3.5 px-4">${expiryDisplay}</td>
+          <td class="py-3.5 px-4">${deviceBadge}</td>
+          <td class="py-3.5 px-4">${statusBadge}</td>
+          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+            <div class="flex items-center justify-end gap-2">
+              <button onclick="actionResetHWID('${safeKeyAttr}')" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-600 text-purple-700 hover:text-white border border-purple-200 text-xs font-bold font-mono transition-colors cursor-pointer" title="Reset HWID / Device Lock">
+                Reset HWID
+              </button>
+              <button onclick="actionAddDays('${safeKeyAttr}')" class="px-3 py-1.5 rounded-xl bg-[#eef3ff] hover:bg-[#4a7dff] text-[#4a7dff] hover:text-white border border-[#cfe0ff] text-xs font-bold font-mono transition-colors cursor-pointer" title="Add Days / Extend Expiry">
+                +Days
+              </button>
+              <button onclick="actionDeleteKey('${safeKeyAttr}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white border border-rose-200 text-xs font-bold font-mono transition-colors cursor-pointer" title="Delete Key">
+                Delete
+              </button>
+            </div>
+          </td>
+        `;
+        frag.appendChild(tr);
+      }
+
+      tbody.innerHTML = '';
+      tbody.appendChild(frag);
+    }
+
+    // Render Resellers Table
+    function renderResellersTable(resellersList) {
+      const tbody = document.getElementById('resellers-table-rows');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (!resellersList || resellersList.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-[#7a7a90] font-mono text-xs">No resellers registered yet.</td></tr>';
+        return;
+      }
+
+      document.getElementById('reseller-count-pill').innerText = `${resellersList.length} Resellers`;
+
+      const frag = document.createDocumentFragment();
+      resellersList.forEach(([rKey, rData]) => {
+        const tr = document.createElement('tr');
+        tr.className = "table-prime-row";
+        const safeRKey = rKey.replace(/'/g, "\\'");
+
+        tr.innerHTML = `
+          <td class="py-4 px-5">
+            <span class="px-3 py-1.5 rounded-xl bg-[#fff5fa] border border-[#ffd6e8] text-[#ff5fa2] font-bold font-mono text-xs tracking-wider inline-block">${rKey}</span>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#eef3ff] border border-[#cfe0ff] text-[#4a7dff] font-bold font-mono text-xs">
+              ${rData.credits ?? 'Unlimited'} Credits
+            </span>
+          </td>
+          <td class="py-4 px-4 text-[#2b2140] font-mono text-xs">${rData.expires || 'Lifetime'}</td>
+          <td class="py-4 px-4">
+            <span class="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              ${rData.status || 'ACTIVE'}
+            </span>
+          </td>
+          <td class="py-4 px-5 text-right whitespace-nowrap">
+            <div class="flex items-center justify-end gap-2">
+              <button onclick="actionAddCredits('${safeRKey}')" class="px-3 py-1.5 rounded-xl bg-[#eef3ff] hover:bg-[#4a7dff] text-[#4a7dff] hover:text-white border border-[#cfe0ff] text-xs font-bold font-mono transition-colors cursor-pointer">
+                + Credits
+              </button>
+              <button onclick="actionDeleteReseller('${safeRKey}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white border border-rose-200 text-xs font-bold font-mono transition-colors cursor-pointer">
+                Delete
+              </button>
+            </div>
+          </td>
+        `;
+        frag.appendChild(tr);
+      });
+      tbody.appendChild(frag);
+    }
+
+    // =========================================================================
+    // KEY GENERATION & ACTIONS
+    // =========================================================================
+    function fillRandomKey() {
+      const part1 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const part2 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      document.getElementById('gen-key-input').value = `LEGIT-${part1}-${part2}`;
+    }
+
+    function setBulkCount(n) {
+      document.getElementById('bulk-count-input').value = n;
+    }
+
+    async function handleBulkGenerate() {
+      if (!session.isOwner) return;
+      const count = Math.max(1, Math.min(200, parseInt(document.getElementById('bulk-count-input').value, 10) || 1));
+      const days = parseInt(document.getElementById('bulk-days-select').value, 10) || 1;
+      const btn = document.getElementById('btn-bulk-generate');
+
+      btn.disabled = true;
+      btn.innerText = `GENERATING ${count} KEYS...`;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/add_bulk`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, count, days })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          alert("Error: " + (data.message || "Bulk generation failed"));
+          return;
+        }
+
+        const wrap = document.getElementById('bulk-result-wrap');
+        const box = document.getElementById('bulk-output-box');
+        const label = document.getElementById('bulk-result-count');
+        box.value = (data.keys || []).join("\n");
+        label.innerText = `${(data.keys || []).length} Keys Ready (${days}D · 1 Device)`;
+        wrap.classList.remove('hidden');
+        refreshData();
+      } catch (err) {
+        alert("Worker offline: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "GENERATE BULK KEYS";
+      }
+    }
+
+    async function copyBulkKeys() {
+      const box = document.getElementById('bulk-output-box');
+      if (!box.value) return;
+      await navigator.clipboard.writeText(box.value);
+      const btn = document.getElementById('btn-copy-bulk');
+      btn.innerText = "COPIED ALL!";
+      setTimeout(() => { btn.innerText = "COPY ALL KEYS"; }, 1800);
+    }
+
+    function fillRandomResellerKey() {
+      const part = Math.random().toString(36).substring(2, 7).toUpperCase();
+      document.getElementById('reseller-key-input').value = `RESELLER-${part}`;
+    }
+
+    function parseDurationHours(val) {
+      if (!val || val === "Lifetime") return null;
+      if (typeof val === "string" && val.endsWith("h")) return parseFloat(val);
+      if (typeof val === "string" && val.endsWith("d")) return parseFloat(val) * 24;
+      const num = parseFloat(val);
+      if (!isNaN(num)) return num * 24;
+      return 24;
+    }
+
+    function updateDurationPreview() {
+      const sel = document.getElementById('gen-duration-select').value;
+      const preview = document.getElementById('preview-calculated-expiry');
+      if (sel === "Lifetime") {
+        preview.innerText = "Never (Permanent Access)";
+        preview.className = "text-amber-600 font-bold";
+      } else {
+        const hours = parseDurationHours(sel);
+        const text = hours >= 24 ? `${Math.round(hours / 24)} Day(s) (${hours}h)` : `${hours} Hours`;
+        preview.innerHTML = `<span class="text-[#ff5fa2] font-bold">Unused (Exact ${text} Countdown)</span> &bull; <span class="text-[#7a7a90] text-[11px]">Timer starts on first device login</span>`;
+        preview.className = "text-emerald-600 font-mono";
+      }
+    }
+
+    // =========================================================================
+    // KEY CREATED POPUP & TELEGRAM CLIPBOARD GENERATOR
+    // =========================================================================
+    let currentModalData = null;
+
+    function formatExpiryDateDetailed(d) {
+      if (!d || isNaN(d.getTime())) return "Unknown";
+      const istDate = new Date(d.getTime() + (5.5 * 3600 * 1000));
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      let hr = istDate.getUTCHours();
+      const ampm = hr >= 12 ? "PM" : "AM";
+      hr = hr % 12;
+      if (hr === 0) hr = 12;
+      const mn = istDate.getUTCMinutes().toString().padStart(2, '0');
+      const day = istDate.getUTCDate().toString().padStart(2, '0');
+      const yr = istDate.getUTCFullYear();
+      return `${day} ${months[istDate.getUTCMonth()]} ${yr}, ${hr}:${mn} ${ampm}`;
+    }
+
+    function calculateExpiryTargetDate(durationVal) {
+      if (!durationVal || durationVal === "Lifetime") return "Permanent / Lifetime";
+      const hours = parseDurationHours(durationVal);
+      if (!hours) return "Permanent / Lifetime";
+      const targetDate = new Date(Date.now() + (hours * 3600 * 1000));
+      const shortDate = formatExpiryDateDetailed(targetDate);
+      if (hours >= 24) {
+        const days = Math.round(hours / 24);
+        return `${shortDate} (${days} ${days === 1 ? 'Day' : 'Days'})`;
+      } else {
+        return `${shortDate} (${hours} Hours)`;
+      }
+    }
+
+    function showKeyCreatedModal(data) {
+      currentModalData = data;
+      const modalTitleElem = document.getElementById('modal-key-title');
+      const headerTitleElem = document.getElementById('preview-header-title');
+      const keyElem = document.getElementById('preview-key');
+      const validityElem = document.getElementById('preview-validity');
+      const sellerElem = document.getElementById('preview-seller');
+      const tgElem = document.getElementById('preview-tg');
+      const creditsRow = document.getElementById('preview-credits-row');
+      const creditsElem = document.getElementById('preview-credits');
+
+      if (modalTitleElem) modalTitleElem.innerText = data.modalTitle || "KEY CREATED SUCCESSFULLY";
+      if (headerTitleElem && headerTitleElem.firstElementChild) {
+        headerTitleElem.firstElementChild.innerText = data.headerTitle || "PRIME MODS VIP KEY";
+      }
+      if (keyElem) keyElem.innerText = data.key || "";
+      if (validityElem) validityElem.innerText = data.validity || "Permanent / Lifetime";
+      if (sellerElem) sellerElem.innerText = data.seller || "JAAT OP OFFICIAL";
+      if (tgElem) tgElem.innerText = data.officialTg || "@PRIME_MODSX";
+
+      if (creditsRow && creditsElem) {
+        if (data.credits) {
+          creditsRow.classList.remove('hidden');
+          creditsElem.innerText = data.credits;
+        } else {
+          creditsRow.classList.add('hidden');
+        }
+      }
+
+      const btnCopyText = document.getElementById('btn-copy-details-text');
+      if (btnCopyText) btnCopyText.innerText = "COPY KEY DETAILS";
+      const btnRaw = document.getElementById('btn-copy-raw-key');
+      if (btnRaw) btnRaw.innerText = "Copy Key";
+
+      const modal = document.getElementById('modal-key-success');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeKeyModal() {
+      const modal = document.getElementById('modal-key-success');
+      if (modal) modal.classList.add('hidden');
+      currentModalData = null;
+    }
+
+    async function copyFullKeyDetails() {
+      if (!currentModalData) return;
+      let text = `${currentModalData.headerTitle || "PRIME MODS VIP KEY"}\n`;
+      text += `LICENSE KEY - \`${currentModalData.key}\`\n`;
+      if (currentModalData.credits) {
+        text += `CREDITS - ${currentModalData.credits}\n`;
+      }
+      text += `VALIDITY - ${currentModalData.validity}\n`;
+      text += `SELLER NAME - ${currentModalData.seller}\n`;
+      text += `OFFICIAL TG - ${currentModalData.officialTg || "@PRIME_MODSX"}`;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        const btnText = document.getElementById('btn-copy-details-text');
+        if (btnText) {
+          btnText.innerText = "COPIED DETAILS! ✓";
+          setTimeout(() => {
+            if (btnText) btnText.innerText = "COPY KEY DETAILS";
+          }, 2000);
+        }
+      } catch (err) {
+        prompt("Copy key details below (Ctrl+C):", text);
+      }
+    }
+
+    async function copyRawKeyOnly() {
+      if (!currentModalData) return;
+      try {
+        await navigator.clipboard.writeText(currentModalData.key);
+        const btn = document.getElementById('btn-copy-raw-key');
+        if (btn) {
+          btn.innerText = "Copied! ✓";
+          setTimeout(() => {
+            if (btn) btn.innerText = "Copy Key";
+          }, 2000);
+        }
+      } catch (err) {
+        prompt("Copy key below (Ctrl+C):", currentModalData.key);
+      }
+    }
+
+    async function quickGenerate(durationStr) {
+      if (!session.isOwner && (durationStr === "Lifetime" || durationStr === "Permanent")) {
+        alert("⚠️ ACCESS RESTRICTED!\n\nResellers are not authorized to generate Lifetime keys. Only Master Owner can create Lifetime keys.");
+        return;
+      }
+      fillRandomKey();
+      const keyName = document.getElementById('gen-key-input').value;
+      let durationVal = durationStr;
+      let tier = `VIP ${durationStr}`;
+      if (durationStr === "2h" || durationStr === "2 Hours") {
+        durationVal = "2h";
+        tier = "2-Hour Trial";
+      } else if (durationStr === "1d" || durationStr === "1 Day") {
+        durationVal = "1d";
+        tier = "1-Day Pass (24h)";
+      } else if (durationStr === "7d" || durationStr === "7 Days") {
+        durationVal = "7d";
+        tier = "7-Day Pass";
+      } else if (durationStr === "30d" || durationStr === "30 Days") {
+        durationVal = "30d";
+        tier = "30-Day Pass";
+      } else if (durationStr === "Lifetime") {
+        durationVal = "Lifetime";
+        tier = "VIP Lifetime";
+      }
+
+      const success = await saveNewKey(keyName, tier, durationVal, "1", "Quick generated key", "");
+      if (success) {
+        const sellerName = session.role === 'owner' ? 'JAAT OP OFFICIAL' : session.key;
+        const validityStr = calculateExpiryTargetDate(durationVal);
+        showKeyCreatedModal({
+          modalTitle: "KEY CREATED SUCCESSFULLY",
+          headerTitle: "PRIME MODS VIP KEY",
+          key: keyName,
+          validity: validityStr,
+          seller: sellerName,
+          officialTg: "@PRIME_MODSX"
+        });
+        refreshData();
+        switchTab('manage-keys');
+      }
+    }
+
+    async function handleCreateKey(e) {
+      e.preventDefault();
+      const keyName = document.getElementById('gen-key-input').value.trim();
+      const durationVal = document.getElementById('gen-duration-select').value;
+      const deviceLimit = document.getElementById('gen-device-limit').value;
+      const notes = document.getElementById('gen-notes-input').value.trim();
+      const seller = document.getElementById('gen-seller-input') ? document.getElementById('gen-seller-input').value.trim() : '';
+      const submitBtn = document.getElementById('btn-submit-key');
+
+      if (!session.isOwner) {
+        const reqHours = parseDurationHours(durationVal);
+        if (durationVal === "Lifetime" || (reqHours !== null && reqHours > 720)) {
+          alert("⚠️ ACCESS RESTRICTED!\n\nResellers are limited to a maximum validity of 30 Days. Only Master Owner can create 60-Day or Lifetime keys.");
+          return;
+        }
+        if (deviceLimit !== "1") {
+          alert("⚠️ ACCESS RESTRICTED!\n\nResellers can only generate 1-Device keys.");
+          return;
+        }
+      }
+
+      if (!keyName) {
+        alert("Please enter a key or click 'Randomize'!");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "COMMITTING TO DATABASE...";
+
+      let tier = "VIP Lifetime";
+      if (durationVal !== "Lifetime") {
+        const h = parseDurationHours(durationVal);
+        tier = h >= 24 ? `${Math.round(h / 24)}-Day Pass` : `${h}-Hour Pass`;
+      }
+
+      const success = await saveNewKey(keyName, tier, durationVal, deviceLimit, notes, seller);
+
+      submitBtn.disabled = false;
+      submitBtn.innerText = "COMMIT & GENERATE KEY";
+
+      if (success) {
+        const sellerName = seller || (session.role === 'owner' ? 'JAAT OP OFFICIAL' : session.key);
+        const validityStr = calculateExpiryTargetDate(durationVal);
+
+        showKeyCreatedModal({
+          modalTitle: "KEY CREATED SUCCESSFULLY",
+          headerTitle: "PRIME MODS VIP KEY",
+          key: keyName,
+          validity: validityStr,
+          seller: sellerName,
+          officialTg: "@PRIME_MODSX"
+        });
+
+        document.getElementById('gen-key-input').value = '';
+        document.getElementById('gen-notes-input').value = '';
+        if (document.getElementById('gen-seller-input')) document.getElementById('gen-seller-input').value = '';
+
+        refreshData();
+        switchTab('manage-keys');
+      }
+    }
+
+    async function saveNewKey(keyName, tier, durationVal, deviceLimit, notes, seller = '') {
+      const durHours = parseDurationHours(durationVal);
+      const isLifetime = (durationVal === "Lifetime");
+      const effectiveDeviceLimit = (!session.isOwner) ? "1" : deviceLimit;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/add`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            adminKey: session.key,
+            key: keyName,
+            tier: tier,
+            durationVal: durationVal,
+            durationHours: durHours,
+            expires: isLifetime ? "Never" : "Not Activated",
+            deviceLimit: effectiveDeviceLimit,
+            notes: notes,
+            seller: seller || (session.role === 'owner' ? 'JAAT OP OFFICIAL' : session.key)
+          })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          alert("Error: " + (data.message || "Failed to commit"));
+          return false;
+        }
+        return true;
+      } catch (err) {
+        alert("Worker offline: " + err.message);
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // ROW ACTIONS: RESET HWID, ADD DAYS, DELETE
+    // =========================================================================
+    async function actionResetHWID(keyName) {
+      if (!confirm(`Reset HWID Device Lock for key [${keyName}]?\nUser will be able to bind a new device on next login.`)) return;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/reset_hwid`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, key: keyName })
+        });
+        const data = await res.json();
+        alert(data.message || "HWID Reset Successfully!");
+      } catch (e) {
+        alert("Error resetting HWID: " + e.message);
+      }
+      refreshData();
+    }
+
+    async function actionAddDays(keyName) {
+      const days = prompt(`How many days to add to key [${keyName}]?`, "7");
+      if (!days || isNaN(days)) return;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/add_days`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, key: keyName, days: parseInt(days) })
+        });
+        const data = await res.json();
+        alert(data.message || `Added ${days} days!`);
+      } catch (e) {
+        alert("Error adding days: " + e.message);
+      }
+      refreshData();
+    }
+
+    async function actionDeleteKey(keyName) {
+      if (!confirm(`Are you sure you want to permanently delete license key [${keyName}]?`)) return;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/delete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, key: keyName })
+        });
+        const data = await res.json();
+        if (!data.success) alert("Error: " + data.message);
+      } catch (e) {
+        alert("Worker offline: " + e.message);
+      }
+      refreshData();
+    }
+
+    // =========================================================================
+    // BULK ACTIONS (OWNER ONLY): DELETE EXPIRED & DELETE ALL
+    // =========================================================================
+    async function actionDeleteKeyList() {
+      if (!session || !session.isOwner) {
+        alert("Permission denied. Owner privileges required.");
+        return;
+      }
+      const raw = prompt("Paste key(s) to delete (comma or space/newline separated):");
+      if (!raw || !raw.trim()) return;
+      const keys = raw.split(/[\r\n,\s]+/).map(k => k.trim()).filter(Boolean);
+      if (keys.length === 0) return;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/delete_bulk_keys`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, mode: "list", keys })
+        });
+        const data = await res.json();
+        alert(data.message || `Deleted ${data.count || 0} key(s).`);
+      } catch (e) {
+        alert("Worker offline or error: " + e.message);
+      }
+      refreshData();
+    }
+
+    async function actionDeleteExpiredKeys() {
+      if (!session || !session.isOwner) {
+        alert("Permission denied. Owner privileges required.");
+        return;
+      }
+      if (!confirm("⚠️ Are you sure you want to delete ALL EXPIRED KEYS?\nAll keys whose validity or timer has finished will be removed permanently.")) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/delete_bulk_keys`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, mode: "expired" })
+        });
+        const data = await res.json();
+        alert(data.message || `Deleted ${data.count || 0} expired key(s).`);
+      } catch (e) {
+        alert("Worker offline or error: " + e.message);
+      }
+      refreshData();
+    }
+
+    async function actionDeleteAllKeys() {
+      if (!session || !session.isOwner) {
+        alert("Permission denied. Owner privileges required.");
+        return;
+      }
+      const confirmation = prompt("🚨 HIGH-RISK MASTER OPERATION:\nYou are about to DELETE ALL KEYS from the database!\nType 'DELETE ALL' to confirm:");
+      if (confirmation !== "DELETE ALL") {
+        if (confirmation !== null) alert("Operation cancelled. Confirmation text did not match.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/delete_bulk_keys`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, mode: "all" })
+        });
+        const data = await res.json();
+        alert(data.message || "All keys have been permanently removed.");
+      } catch (e) {
+        alert("Worker offline or error: " + e.message);
+      }
+      refreshData();
+    }
+
+    async function actionDeleteExpiredResellers() {
+      if (!session || !session.isOwner) {
+        alert("Permission denied. Owner privileges required.");
+        return;
+      }
+      if (!confirm("⚠️ Are you sure you want to delete ALL EXPIRED RESELLERS?\nAll distributor accounts past their validity date will be removed.")) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/delete_bulk_resellers`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, mode: "expired" })
+        });
+        const data = await res.json();
+        alert(data.message || `Deleted ${data.count || 0} expired reseller(s).`);
+      } catch (e) {
+        alert("Worker offline or error: " + e.message);
+      }
+      refreshData();
+    }
+
+    async function actionDeleteAllResellers() {
+      if (!session || !session.isOwner) {
+        alert("Permission denied. Owner privileges required.");
+        return;
+      }
+      const confirmation = prompt("🚨 HIGH-RISK MASTER OPERATION:\nYou are about to DELETE ALL RESELLERS from the registry!\nType 'DELETE ALL' to confirm:");
+      if (confirmation !== "DELETE ALL") {
+        if (confirmation !== null) alert("Operation cancelled. Confirmation text did not match.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/delete_bulk_resellers`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, mode: "all" })
+        });
+        const data = await res.json();
+        alert(data.message || "All resellers have been removed.");
+      } catch (e) {
+        alert("Worker offline or error: " + e.message);
+      }
+      refreshData();
+    }
+
+    // =========================================================================
+    // RESELLER MANAGEMENT ACTIONS
+    // =========================================================================
+    async function handleAddReseller(e) {
+      e.preventDefault();
+      const rKey = document.getElementById('reseller-key-input').value.trim();
+      const credits = parseInt(document.getElementById('reseller-credits-input').value);
+      const validity = document.getElementById('reseller-validity-select').value;
+      const submitBtn = document.getElementById('btn-submit-reseller');
+
+      if (!rKey) {
+        alert("Please enter reseller key!");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "SAVING RESELLER...";
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/add_reseller`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            adminKey: session.key,
+            resellerKey: rKey,
+            credits: credits,
+            validity: validity
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          let validityStr = "Permanent / Lifetime";
+          if (validity !== "Lifetime") {
+            const days = parseInt(validity);
+            const targetDate = new Date(Date.now() + (days * 24 * 3600 * 1000));
+            validityStr = `${formatExpiryDateDetailed(targetDate)} (${days} Days)`;
+          }
+
+          showKeyCreatedModal({
+            modalTitle: "RESELLER REGISTERED SUCCESSFULLY",
+            headerTitle: "PRIME MODS VIP KEY",
+            key: rKey,
+            credits: `${credits} Keys`,
+            validity: validityStr,
+            seller: session.role === 'owner' ? 'JAAT OP OFFICIAL' : session.key,
+            officialTg: "@PRIME_MODSX"
+          });
+
+          document.getElementById('reseller-key-input').value = '';
+          refreshData();
+          switchTab('manage-resellers');
+        } else {
+          alert("Error: " + (data.message || "Failed to register reseller"));
+        }
+      } catch (err) {
+        alert("Worker error: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "REGISTER RESELLER";
+      }
+    }
+
+    async function actionAddCredits(rKey) {
+      const amount = prompt(`How many credits to add to reseller [${rKey}]?`, "20");
+      if (!amount || isNaN(amount)) return;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/add_credits`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, resellerKey: rKey, amount: parseInt(amount) })
+        });
+        const data = await res.json();
+        alert(data.message || "Credits added!");
+      } catch (e) {
+        alert("Error: " + e.message);
+      }
+      refreshData();
+    }
+
+    async function actionDeleteReseller(rKey) {
+      if (!confirm(`Revoke and delete reseller [${rKey}]?`)) return;
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/delete_reseller`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ adminKey: session.key, resellerKey: rKey })
+        });
+        const data = await res.json();
+        alert(data.message || "Reseller deleted!");
+      } catch (e) {
+        alert("Error: " + e.message);
+      }
+      refreshData();
+    }
+
+    // =========================================================================
+    // SERVER SETTINGS SAVE
+    // =========================================================================
+    async function handleSaveSettings(e) {
+      e.preventDefault();
+      const status = document.getElementById('setting-server-status').value;
+      const maintMsg = document.getElementById('setting-maint-msg') ? document.getElementById('setting-maint-msg').value.trim() : '';
+      const motd = document.getElementById('setting-motd-input').value.trim();
+      const version = document.getElementById('setting-version-input').value.trim();
+      const updateUrl = document.getElementById('setting-update-url').value.trim();
+      const outdatedMsg = document.getElementById('setting-outdated-msg') ? document.getElementById('setting-outdated-msg').value.trim() : '';
+
+      const enableFloating = document.getElementById('setting-enable-floating') ? document.getElementById('setting-enable-floating').value === 'true' : true;
+      const enableNeck = document.getElementById('setting-enable-neck') ? document.getElementById('setting-enable-neck').value === 'true' : true;
+      const enableBody = document.getElementById('setting-enable-body') ? document.getElementById('setting-enable-body').value === 'true' : true;
+      const enableChams = document.getElementById('setting-enable-chams') ? document.getElementById('setting-enable-chams').value === 'true' : true;
+      const enableChamsPink = document.getElementById('setting-enable-chams-pink') ? document.getElementById('setting-enable-chams-pink').value === 'true' : true;
+      const enableChams3d = document.getElementById('setting-enable-chams-3d') ? document.getElementById('setting-enable-chams-3d').value === 'true' : true;
+      const enableMagicBullet = document.getElementById('setting-enable-magic-bullet') ? document.getElementById('setting-enable-magic-bullet').value === 'true' : true;
+
+      const neckOffsets = document.getElementById('setting-neck-offsets') ? document.getElementById('setting-neck-offsets').value.trim() : '';
+      const magicBulletOffsets = document.getElementById('setting-magic-bullet-offsets') ? document.getElementById('setting-magic-bullet-offsets').value.trim() : '';
+      const chamsPinkRules = document.getElementById('setting-chams-pink-rules') ? document.getElementById('setting-chams-pink-rules').value.trim() : '';
+      const chams3dRules = document.getElementById('setting-chams-3d-rules') ? document.getElementById('setting-chams-3d-rules').value.trim() : '';
+      const bodyOffsets = document.getElementById('setting-body-offsets') ? document.getElementById('setting-body-offsets').value.trim() : '';
+
+      const btn = document.getElementById('btn-save-settings');
+      btn.disabled = true;
+      btn.innerText = "SAVING CONFIGURATION...";
+
+      try {
+        const res = await fetch(`${CONFIG.workerUrl}/admin/update_settings`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            adminKey: session.key,
+            settings: {
+              serverStatus: status,
+              maintenanceMsg: maintMsg,
+              announcement: motd,
+              appVersion: version,
+              updateUrl: updateUrl,
+              getKeyUrl: "",
+              freeKeySecret: (cachedData.settings && cachedData.settings.freeKeySecret) || "JAAT_FREE_PASS_2026",
+              outdatedMsg: outdatedMsg,
+              enableFloating: enableFloating,
+              enableNeck: enableNeck,
+              enableBody: enableBody,
+              enableMagicBullet: enableMagicBullet,
+              enableChams: enableChams,
+              enableChamsPink: enableChamsPink,
+              enableChams3d: enableChams3d,
+              neckOffsets: neckOffsets,
+              magicBulletOffsets: magicBulletOffsets,
+              magicBulletRules: magicBulletOffsets,
+              chamsPinkRules: chamsPinkRules,
+              chams3dRules: chams3dRules,
+              bodyOffsets: bodyOffsets
+            }
+          })
+        });
+        const data = await res.json();
+        alert(data.message || "Settings saved successfully!");
+      } catch (err) {
+        alert("Error saving settings: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "SAVE SERVER & CHEAT CONFIGURATION";
+        refreshData();
+      }
+    }
+
+    // Debounced Filter Keys table live
+    function debouncedFilterKeys() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(filterKeysTable, 150);
+    }
+
+    function filterKeysTable() {
+      currentPage = 1;
+      renderKeysTable(getFilteredKeysEntries());
+    }
+
+    // Zero-Lag In-Place Countdown Ticker (updates textContent only, never rebuilds DOM!)
+    setInterval(() => {
+      const manageView = document.getElementById('view-manage-keys');
+      if (!manageView || manageView.classList.contains('hidden')) return;
+
+      const countdownEls = document.querySelectorAll('.live-countdown-text');
+      if (countdownEls.length === 0) return;
+
+      const now = Date.now();
+      for (let i = 0; i < countdownEls.length; i++) {
+        const el = countdownEls[i];
+        const expMs = parseInt(el.getAttribute('data-exp-ms'), 10);
+        if (!isNaN(expMs)) {
+          el.textContent = formatRemainingTime(expMs - now);
+        }
+      }
+    }, 1000);
+
+    function handleLogout() {
+      localStorage.removeItem(CONFIG.storageKey);
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
