@@ -1,148 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RITAM PORTAL</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #080b14;
-    color: white;
-    min-height: 100vh;
-}
-
-header {
-    background: #111827;
-    padding: 22px;
-    text-align: center;
-    border-bottom: 2px solid #00d9ff;
-}
-
-header h1 {
-    color: #00d9ff;
-    font-size: 28px;
-    letter-spacing: 3px;
-}
-
-header p {
-    color: #aaa;
-    margin-top: 8px;
-}
-
-.container {
-    max-width: 450px;
-    margin: 50px auto;
-    padding: 20px;
-}
-
-.welcome {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.welcome h2 {
-    font-size: 26px;
-    margin-bottom: 12px;
-}
-
-.welcome p {
-    color: #aaa;
-}
-
-.card {
-    background: #151c2c;
-    padding: 22px;
-    margin-bottom: 18px;
-    border-radius: 12px;
-    border: 1px solid #26364d;
-    text-align: center;
-}
-
-.card h3 {
-    color: #00d9ff;
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: #bbb;
-    font-size: 14px;
-    margin-bottom: 18px;
-}
-
-button {
-    background: #00d9ff;
-    color: #000;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: white;
-}
-
-footer {
-    text-align: center;
-    color: #777;
-    padding: 25px;
-    font-size: 13px;
-}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171126">
+<title>RITAM OP — Admin Portal</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<header>
-    <h1>RITAM PORTAL</h1>
-    <p>WELCOME TO MY OFFICIAL PORTAL</p>
-</header>
-
-<div class="container">
-
-    <div class="welcome">
-        <h2>Welcome, User!</h2>
-        <p>Explore the Ritam Portal</p>
-    </div>
-
-    <div class="card">
-        <h3>🔥 Main Portal</h3>
-        <p>Welcome to the main dashboard.</p>
-        <button onclick="alert('Welcome to Ritam Portal!')">
-            OPEN PORTAL
-        </button>
-    </div>
-
-    <div class="card">
-        <h3>📢 Updates</h3>
-        <p>Check the latest portal updates.</p>
-        <button onclick="alert('No new updates available!')">
-            VIEW UPDATES
-        </button>
-    </div>
-
-    <div class="card">
-        <h3>👨‍💻 Developer</h3>
-        <p>Website developed by Ritam.</p>
-        <button onclick="alert('Developer: Ritam')">
-            ABOUT ME
-        </button>
-    </div>
-
+<section id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <div class="brand-mark login-mark">R</div><p class="eyebrow">WELCOME BACK</p>
+    <h1>RITAM OP</h1><p class="sub">Demo admin sign-in</p>
+    <label>Admin passcode<input id="adminPass" type="password" autocomplete="current-password" placeholder="Enter demo passcode" required></label>
+    <button class="primary full" type="submit">Sign in →</button>
+    <p class="login-hint">First-time demo passcode: <b>RITAM-ADMIN</b></p>
+  </form>
+</section>
+<div class="app-shell" id="portalApp" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">R</div><div><b>RITAM OP</b><small>CONTROL PANEL</small></div></div>
+    <div class="profile"><div class="avatar">A</div><div><b>Administrator</b><small>Owner account</small></div><span class="online"></span></div>
+    <nav>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="resellers">♙ <span>Resellers</span></button>
+      <button class="nav-item" data-page="keys">⌘ <span>Access Keys</span></button>
+      <button class="nav-item" data-page="activity">◷ <span>Activity Log</span></button>
+      <p class="nav-label">SYSTEM</p>
+      <button class="nav-item" data-page="settings">⚙ <span>Settings</span></button>
+    </nav>
+    <div class="side-bottom"><div class="status-dot"></div><span>System ready</span><small>v1.0</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="crumb">Dashboard</b></div><div class="top-right"><span class="live-pill">● DEMO</span><button class="copy-btn" id="logoutBtn">Sign out</button><div class="mini-avatar">R</div></div></header>
+    <section class="content">
+      <div class="welcome"><div><p class="eyebrow">OVERVIEW</p><h1 id="pageTitle">Dashboard</h1><p class="sub">Welcome back. Here's what's happening in your portal.</p></div><div class="date-chip" id="today"></div></div>
+      <section id="dashboard" class="page active">
+        <div class="stats">
+          <article class="stat-card"><div class="stat-top"><span>Total Resellers</span><i>♙</i></div><strong id="statResellers">0</strong><small>Registered accounts</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active Keys</span><i>⌘</i></div><strong id="statKeys">0</strong><small>Generated access keys</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Credits Assigned</span><i>✦</i></div><strong id="statCredits">0</strong><small>Across all resellers</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Portal Status</span><i>◉</i></div><strong class="status-text">Online</strong><small>Local demo environment</small></article>
+        </div>
+        <div class="grid-two">
+          <article class="panel"><div class="panel-head"><div><h2>Quick Actions</h2><p>Manage your portal in one place.</p></div></div><div class="quick-actions"><button class="action-tile" data-go="resellers"><span>＋</span><b>Add Reseller</b><small>Create a reseller account</small></button><button class="action-tile" data-go="keys"><span>⌘</span><b>Generate Key</b><small>Create a new access key</small></button></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Recent Activity</h2><p>Your latest portal actions.</p></div><button class="text-btn" data-go="activity">View all →</button></div><div id="recentActivity" class="activity-list"><div class="empty">No activity yet. Try a quick action.</div></div></article>
+        </div>
+        <article class="panel note-panel"><div class="note-icon">ⓘ</div><div><b>Demo portal notice</b><p>This is a front-end starter. Data is saved in this browser only. Before using real accounts, credits or keys, connect a secure server and database.</p></div></article>
+      </section>
+      <section id="resellers" class="page">
+        <div class="section-actions"><div><h2>Reseller Management</h2><p>Add and manage reseller access.</p></div><button class="primary" id="addResellerBtn">＋ Add Reseller</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>RESELLER</th><th>LOGIN ID</th><th>CREDITS</th><th>VALIDITY</th><th>STATUS</th></tr></thead><tbody id="resellerRows"></tbody></table></div><div id="resellerEmpty" class="empty">No resellers registered yet.</div></div>
+      </section>
+      <section id="keys" class="page">
+        <div class="section-actions"><div><h2>Access Key Generator</h2><p>Generate random keys or enter your own custom key.</p></div><button class="primary" id="generateKeyBtn">✦ Generate Random Key</button></div>
+        <div class="panel key-tools"><div class="panel-head"><div><h2>Custom Key</h2><p>Enter a key name or code you want to add.</p></div></div><div class="custom-key-row"><input id="customKeyInput" maxlength="48" placeholder="Example: LEGIT-AB12-CD34"><button class="primary" id="addCustomKeyBtn" type="button">＋ Add Custom Key</button></div><p class="field-hint">Use letters, numbers and hyphens. Keys are saved in this browser only.</p></div>
+        <div class="panel"><div class="panel-head"><div><h2>Generated Keys</h2><p>Keys created in this browser.</p></div></div><div class="table-wrap"><table><thead><tr><th>ACCESS KEY</th><th>CREATED</th><th>STATUS</th><th></th></tr></thead><tbody id="keyRows"></tbody></table></div><div id="keyEmpty" class="empty">No keys generated yet.</div></div>
+      </section>
+      <section id="activity" class="page"><div class="panel"><div class="panel-head"><div><h2>Activity Log</h2><p>Recent actions performed in this browser.</p></div></div><div id="allActivity" class="activity-list"><div class="empty">No activity yet.</div></div></div></section>
+      <section id="settings" class="page"><div class="panel settings-panel"><h2>Portal Settings</h2><p>Basic appearance and local demo controls.</p><label>Portal name<input value="RITAM OP" disabled></label><label>Environment<input value="Browser demo — not production" disabled></label><button class="danger" id="resetBtn">Reset demo data</button></div></section>
+    </section>
+  </main>
 </div>
-
-<footer>
-    © 2026 RITAM PORTAL | All Rights Reserved
-</footer>
-
-</body>
-</html>
+<div class="modal-backdrop" id="modal">
+ <form class="modal" id="resellerForm"><button type="button" class="close" id="closeModal">×</button><p class="eyebrow">NEW ACCOUNT</p><h2>Add Authorized Reseller</h2><p class="sub">Create a local demo reseller record.</p>
+ <label>Reseller Name<input id="rName" required placeholder="Enter reseller name"></label>
+ <label>Login ID<input id="rLogin" required placeholder="Enter login ID"></label>
+ <label>Assigned Key Credits<input id="rCredits" type="number" min="0" value="10" required></label>
+ <label>Validity<select id="rValidity"><option>Permanent</option><option>30 Days</option><option>90 Days</option><option>1 Year</option></select></label>
+ <button class="primary full" type="submit">Register Reseller</button></form>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
